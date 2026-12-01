@@ -9,6 +9,7 @@ Help a small-business owner understand the available services, see convincing re
 - Hero: “A website that feels like your business.”
 - Logo and its original colors.
 - Orange accent #f38432; dark section background #1b2b3e. Text navy #142c40.
+- The Services & pricing dropdown on desktop and the same primary service routes in the mobile menu. Both are native disclosures with keyboard access.
 - The album-style flipbook portfolio, with mirrored reflections, soft ground lighting, depth and shadows, touch, keyboard and visible controls. Retain the reflective presentation when refining the rest of the site.
 - Approved family portrait and accurate, existing testimonials.
 - Website prices $299 / $499 / $699 and shops $699 / $999 / $1,699 / $2,499, until Adam changes them.
@@ -26,6 +27,8 @@ Palette roles: paper #ffffff; ink #142c40; section navy #1b2b3e; orange #f38432;
 Typography: locally hosted Instrument Sans for display/headings, Public Sans for body and controls. Use a moderate heading weight and slightly tighter display tracking. Body tracking is normal. Main body 16–18px, supporting labels normally 13–14px, essential control text at least 14px. Avoid a blanket tiny-text treatment on mobile. Scale headings with clamp; allow natural line wrapping. Open font licenses live beside the font files.
 
 Layout: maximum shared width 1280px; desktop side gutters 48px, mobile 20px. Spacing based on 8px steps, with 64–96px major desktop sections and 40–56px on mobile. Page intros put the headline and a concise explanation side by side where space permits; service choices or work should enter the first screen.
+
+Interior pages: use a descriptive title and a short introduction. Lead pricing and custom tools pages with a navy band, and use a pale blue band for contact, support and process. Keep the portfolio opening white so the reflective carousel reads clearly. Use actual project screenshots in the service directory and make each service card a single link. Keep the Business Launch payment example visible and give the inquiry form priority in both the layout and the keyboard order.
 
 Components: modest 8–16px corners for functional surfaces; chapter corners up to 32px. One clear primary action. Keep secondary actions as readable text links. Underlines and focus outlines remain visible. Mobile targets at least 44px where practical, form inputs at least 16px.
 
