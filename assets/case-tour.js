@@ -1,5 +1,29 @@
 (() => {
   'use strict';
+  const dialog = document.querySelector('dialog[data-case-preview]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const image = dialog.querySelector('#dialog-image');
+    const close = dialog.querySelector('.dialog-close');
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    document.querySelectorAll('[data-preview]').forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      dialog.querySelector('#dialog-title').textContent = link.dataset.title;
+      dialog.querySelector('#dialog-caption').textContent = link.dataset.caption;
+      dialog.querySelector('.dialog-original').href = link.href;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      document.body.classList.add('dialog-open');
+    }));
+  }
   document.querySelectorAll('[data-case-tour]').forEach(tour => {
     const panels = [...tour.querySelectorAll('[data-tour-panel]')];
     const tabs = [...tour.querySelectorAll('[data-tour-tab]')];
@@ -46,6 +70,11 @@
     tour.querySelector('[data-tour-next]').addEventListener('click', () => select(current + 1));
     tour.classList.add('is-interactive');
     controls.hidden = false;
-    select(0,false,false);
+    const anchorIndex = () => panels.findIndex((p,i) => location.hash === '#' + p.id || location.hash === '#' + tabs[i].id);
+    select(Math.max(0, anchorIndex()),false,false);
+    window.addEventListener('hashchange', () => {
+      const index = anchorIndex();
+      if (index >= 0) select(index);
+    });
   });
 })();

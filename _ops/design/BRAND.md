@@ -12,6 +12,8 @@ The studio, portfolio, services, about and contact views each have a normal HTML
 
 The portfolio uses a reflective cover-flow carousel with visible arrows, touch and keyboard support. Selecting another screenshot changes the reflection as well. Without JavaScript, visitors can follow each project link. Keep the Yonder Maps lettering animation aligned with its image on the laptop.
 
+Individual project pages use the studio masthead and footer, an italic accent in the project name and a dark frame around the original screenshots. On desktop, each feature explanation sits beside its screenshot. On phones, the screenshot comes first. Link back to the project's own selection in the Work carousel.
+
 ## Commercial and publishing details
 
 - Websites start at $299, $499 and $699. Shopify tiers are $699, $999, $1,699 and $2,499.
