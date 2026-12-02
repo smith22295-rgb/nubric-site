@@ -18,6 +18,10 @@
   const stage = find("#stage");
   const screen = find("#screen-image");
   const filmButton = find(".film-control");
+  const heroCopy = find(".hero-copy");
+  const openingDialog = find(".opening-dialog");
+  const phone = matchMedia("(max-width: 700px), (orientation: landscape) and (pointer: coarse) and (max-height: 550px) and (max-width: 1000px)");
+  const studio = stage.parentElement;
   const filmLabel = find(".film-label");
   const scrub = find(".scrub");
   const caption = find(".shot-caption span");
@@ -30,6 +34,26 @@
   let animation = null;
   let frameId = 0;
   let lastCaption = "";
+
+  function setImmersive(active) {
+    if (!openingDialog || typeof openingDialog.showModal !== "function" || openingDialog.open === active) return;
+    if (active) {
+      // Keep the page at its current scroll position while its stage is in the top layer.
+      studio.style.setProperty("--opening-space", stage.offsetHeight + "px");
+      const focusTarget = document.activeElement === scrub ? scrub : filmButton;
+      heroCopy.inert = true;
+      openingDialog.append(stage);
+      openingDialog.showModal();
+      focusTarget.focus({preventScroll:true});
+    } else {
+      const hadFocus = openingDialog.contains(document.activeElement);
+      openingDialog.close();
+      openingDialog.before(stage);
+      heroCopy.inert = false;
+      studio.style.removeProperty("--opening-space");
+      if (hadFocus && !document.hidden) filmButton.focus({preventScroll:true});
+    }
+  }
 
   const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value));
   function ease(start, end, value) {
@@ -84,15 +108,16 @@
     frameId=0;animation=null;
     stage.classList.remove("playing","scrubbing","preparing");
     camera?.reset();
+    setImmersive(false);
     filmLabel.textContent="Replay opening";
     find(".replay-icon").textContent="↺";
     scrub.value=100;
   }
   function begin(pausedAt) {
-    camera.measure();
     stage.classList.remove("preparing");
     stage.classList.add("playing");
     stage.classList.toggle("scrubbing",pausedAt != null);
+    camera.measure();
     filmLabel.textContent = pausedAt == null ? "Skip opening" : "Play from here";
     find(".replay-icon").textContent = pausedAt == null ? "→" : "▷";
     animation = {start:performance.now(),pausedAt};
@@ -102,9 +127,10 @@
     if(!camera) return;
     finish();
     const request = playRequest;
-    if(materialsReady){begin(pausedAt);return;}
     stage.classList.add("preparing");
     filmLabel.textContent="Skip opening";
+    setImmersive(phone.matches);
+    if(materialsReady){begin(pausedAt);return;}
     camera.ready().then(() => {
       materialsReady = true;
       if (request === playRequest && !document.hidden) begin(pausedAt);
@@ -121,6 +147,8 @@
     }else if(animation) finish();
     else play();
   });
+  find(".film-exit")?.addEventListener("click", finish);
+  openingDialog?.addEventListener("cancel", event => { event.preventDefault(); finish(); });
   scrub.addEventListener("input", () => {
     const value=Number(scrub.value)/100;
     if(value===1){finish();return;}
@@ -136,12 +164,27 @@
     camera.measure();
     if(animation.pausedAt!=null) render(performance.now());
   });
+  phone.addEventListener("change", () => {
+    if (!animation && !stage.classList.contains("preparing")) return;
+    setImmersive(phone.matches);
+    if (animation) {
+      camera.measure();
+      if (animation.pausedAt != null) render(performance.now());
+    }
+  });
   reduceMotion.addEventListener("change", () => { if(reduceMotion.matches) finish(); });
   document.addEventListener("visibilitychange", () => {
     if(document.hidden && (animation || stage.classList.contains("preparing"))) finish();
   });
-  document.addEventListener("keydown", event => {if(event.key === "Escape" && animation) finish();});
-  stage.querySelector(".hero-copy a").addEventListener("focus",finish);
+  document.addEventListener("keydown", event => {
+    if(event.key === "Escape" && (animation || stage.classList.contains("preparing"))) {
+      event.preventDefault();
+      finish();
+    }
+  });
+  heroCopy.querySelector("a").addEventListener("focus", () => {
+    if (!heroCopy.inert) finish();
+  });
   find(".skip-link").addEventListener("click", event => {
     event.preventDefault();
     find("#main").focus();

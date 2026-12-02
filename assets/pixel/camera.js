@@ -58,10 +58,14 @@ window.createPixelCamera = function(stage) {
   }
   function measure(){
     const {width:w,height:h}=room.getBoundingClientRect();
-    const fit=Math.max(w/1672,h/941);
+    const cover=Math.max(w/1672,h/941);
+    // A tall phone should still see both edges of the laptop at the end of the pullback.
+    const portraitFrame=stage.closest(".opening-dialog[open]") && cover*bounds.w*1.28>w;
+    const fit=portraitFrame ? w/(bounds.w*1.28) : cover;
+    stage.classList.toggle("portrait-frame", Boolean(portraitFrame));
     const xBias=matchMedia("(max-width:700px)").matches?.74:.5;
     viewport={w,h,fit,lens:Math.max(w*.82,h*1.12),
-      finalX:((1672*fit-w)*xBias+w*.5)/fit,finalY:470.5};
+      finalX:portraitFrame ? bounds.x+bounds.w/2 : ((1672*fit-w)*xBias+w*.5)/fit,finalY:470.5};
   }
   function project(t){
     const {w,h,lens,fit,finalX,finalY}=viewport;
@@ -113,6 +117,7 @@ window.createPixelCamera = function(stage) {
     // The dim room is exposed gradually, the lettering assembles on the same
     // display plane and the optical coatings settle against its actual bezel.
     const roomLight=smooth(.55,.80,t), screenLight=smooth(.47,.72,t);
+    if(stage.classList.contains("portrait-frame")) room.style.setProperty("--room-light",String(roomLight));
     draw(plate,0,0,0,1,0,0,0,1,0,roomLight);
     draw(glass,bounds.x,bounds.y,0,.4,0,0,0,.4,0,screenLight);
     const farMask=1-smooth(.39,.63,t);
@@ -137,6 +142,8 @@ window.createPixelCamera = function(stage) {
   function reset(){
     // Restore the still composition without replacing its live project or restarting its gold sweep.
     world.hidden=plate.hidden=glass.hidden=false;
+    stage.classList.remove("portrait-frame");
+    room.style.removeProperty("--room-light");
     for(const element of [world,plate,glass]){
       element.style.removeProperty("transform");element.style.removeProperty("opacity");
     }
