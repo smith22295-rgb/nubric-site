@@ -70,6 +70,14 @@
   document.addEventListener('click', e => menus.forEach(m => { if (m.open && !m.contains(e.target)) m.open = false; }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(m => { if (m.open) { m.open = false; m.querySelector('summary').focus(); } }); });
 
+  const comparison = document.querySelector('#compare .comparison-details');
+  if (comparison) {
+    const openComparison = () => { if (location.hash === '#compare') comparison.open = true; };
+    openComparison();
+    window.addEventListener('hashchange', openComparison);
+    document.querySelector('a[href="#compare"]')?.addEventListener('click', () => { comparison.open = true; });
+  }
+
   const switcher = document.querySelector('.project-switcher');
   if (switcher) {
     const buttons = [...switcher.querySelectorAll('button')];
