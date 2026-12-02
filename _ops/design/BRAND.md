@@ -2,7 +2,7 @@
 
 ## The studio
 
-Nubric is an independent web and software studio in Venice, Florida. The public homepage opens on an illuminated pixel and pulls back to a working laptop on a walnut desk. Its headline is “Your story, pixel by pixel.” Visitors can switch the project on the laptop, open its portfolio entry, browse services or get in touch. On small screens the photograph sits above the headline. Keep the opening skippable, replayable and still by default when a visitor prefers reduced motion.
+Nubric is an independent web and software studio in Venice, Florida. The public homepage opens on an illuminated pixel and pulls back to a working laptop on a walnut desk. Its headline is “Your vision, pixel by pixel.” Visitors can switch the project on the laptop, open its portfolio entry, browse services or get in touch. On small screens the photograph sits above the headline. Keep the opening skippable, replayable and still by default when a visitor prefers reduced motion.
 
 Use warm paper (#f7f4ee), dark ink (#20231f), muted supporting text (#52574e), and rust (#a54120). Preserve the original orange Nubric mark. Set copy and controls in locally hosted Instrument Sans, with Georgia italic for the editorial accent. Let the real websites, the studio photograph and the family portrait carry the imagery.
 
