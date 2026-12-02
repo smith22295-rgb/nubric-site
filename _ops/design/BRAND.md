@@ -16,7 +16,7 @@ Help a small-business owner understand the available services, see convincing re
 - Business Launch $699 and its existing two-payee breakdown. Do not silently change inclusions or recurring costs during design work.
 - App support, legal pages, consent-controlled analytics and the existing HTTPS inquiry form.
 
-Homepage sequence: lead with the website offer, starting price and consultation beside the project carousel, starting with Yonder Maps. Show one project at a time, link each slide to its case study, and support swipe, arrow buttons and keyboard navigation. Follow with the three service paths, the Business Launch bundle, a Harmony case study with client feedback, and the optional patio planner. On phones, put the offer and actions before the carousel. Keep the portfolio, custom tools and contact one click away.
+Homepage sequence: lead with the website offer, starting price and consultation beside a reflective cover-flow carousel, starting with Yonder Maps. Give the center preview room, with angled side previews and reflections fading into the navy background. Link the selected project to its case study and support swipe, arrow buttons and keyboard navigation. Follow with the three service paths, the Business Launch bundle, a Harmony case study with client feedback, and the optional patio planner. On phones, put the offer and actions before the carousel. Keep the portfolio, custom tools and contact one click away.
 
 ## Visual direction: an open studio
 

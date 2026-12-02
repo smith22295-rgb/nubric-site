@@ -4,15 +4,15 @@
   if (!player) return;
   const covers = [...player.querySelectorAll('.portfolio-card')];
   if (covers.length < 2) return;
+  const compact = player.dataset?.flowCompact !== undefined;
   const records = covers.map(card => ({
-    name: card.querySelector('h2').textContent.trim(),
+    name: card.dataset?.projectName ?? card.querySelector('h2').textContent.trim(),
     outcome: card.getAttribute('data-outcome') || '',
     capabilities: (card.getAttribute('data-capabilities') || '').split('|').filter(Boolean),
-    description: card.querySelector('.portfolio-copy p:not(.eyebrow):not(.portfolio-price)').textContent.trim(),
-    price: card.querySelector('.portfolio-price').textContent.trim(),
-    status: card.querySelector('.eyebrow').textContent.trim(),
-    url: card.querySelector('.portfolio-image').getAttribute('href'),
-    image: card.querySelector('img').getAttribute('src')
+    description: card.querySelector('.portfolio-copy p:not(.eyebrow):not(.portfolio-price)')?.textContent.trim(),
+    price: card.querySelector('.portfolio-price')?.textContent.trim(),
+    status: card.dataset?.projectType ?? card.querySelector('.eyebrow').textContent.trim(),
+    url: card.querySelector('.portfolio-image').getAttribute('href')
   }));
   // The first frame is rendered in HTML. JavaScript only adds browsing behavior.
   const stage = player.querySelector('.flow-stage');
@@ -27,7 +27,8 @@
   const open = player.querySelector('.flow-open');
   const outcome = player.querySelector('.flow-outcome');
   const capabilities = player.querySelector('[data-flow-capabilities]');
-  if (!stage || !prev || !next || dots.length !== covers.length) return;
+  if (!stage || !prev || !next || (!compact && dots.length !== covers.length)) return;
+  const historyKey = compact ? 'nubricHeroPortfolio' : 'nubricPortfolio';
   let current = 0, drag = null, suppressClickUntil = 0;
   const distance = value => ((value + covers.length / 2) % covers.length + covers.length) % covers.length - covers.length / 2;
   const paint = (fraction = 0) => {
@@ -50,46 +51,58 @@
     const record = records[current];
     status.textContent = record.status;
     title.textContent = record.name;
-    description.textContent = record.description;
+    if (description) description.textContent = record.description;
     if (outcome) outcome.textContent = record.outcome;
     if (capabilities) capabilities.replaceChildren(...record.capabilities.map(value => {
       const item = document.createElement('li');
       item.textContent = value;
       return item;
     }));
-    price.textContent = record.price;
+    if (price) price.textContent = record.price;
     open.href = record.url;
     open.setAttribute('aria-label',`Open ${record.name} project`);
     count.textContent = `${current+1} / ${covers.length}`;
     try {
       const prior = history.state && typeof history.state==='object' ? history.state : {};
-      history.replaceState({...prior,nubricPortfolio:record.url},'');
+      history.replaceState({...prior,[historyKey]:record.url},'');
     } catch (_) { /* Browsing still works when the browser restricts history state. */ }
     covers.forEach((card,i) => {
       const link = card.querySelector('.portfolio-image');
-      link.setAttribute('aria-pressed',String(i===current));
-      link.tabIndex = i===current ? 0 : -1;
-      dots[i].setAttribute('aria-pressed',String(i===current));
+      const active = i===current;
+      if (compact && active) {
+        link.removeAttribute('role');
+        link.removeAttribute('aria-pressed');
+        link.setAttribute('aria-label', 'Open ' + records[i].name + ' project');
+      } else {
+        link.setAttribute('role','button');
+        link.setAttribute('aria-pressed',String(active));
+        link.setAttribute('aria-label','Show ' + records[i].name);
+      }
+      link.tabIndex = active ? 0 : -1;
+      dots[i]?.setAttribute('aria-pressed',String(active));
     });
     paint();
     if (focus) covers[current].querySelector('.portfolio-image').focus({preventScroll:true});
   };
   covers.forEach((card,i) => {
     const link = card.querySelector('.portfolio-image');
-    link.setAttribute('role','button');
-    link.setAttribute('aria-label',`Show ${records[i].name}`);
     link.addEventListener('click',event => {
+      if (event.detail !== 0 && performance.now() < suppressClickUntil) {
+        event.preventDefault();
+        return;
+      }
+      if (compact && i===current) return;
       event.preventDefault();
-      if (event.detail !== 0 && performance.now() < suppressClickUntil) return;
       select(i);
     });
     link.addEventListener('keydown',event => {
-      if (event.key===' ') { event.preventDefault(); select(i); }
+      if (event.key===' ' && (!compact || i!==current)) { event.preventDefault(); select(i); }
     });
   });
   const bindControl = (control, action) => {
-    control.setAttribute('role','button');
     control.addEventListener('click',event => { event.preventDefault(); action(); });
+    if (control.tagName==='BUTTON') return;
+    control.setAttribute('role','button');
     control.addEventListener('keydown',event => {
       if (event.key===' ') { event.preventDefault(); action(); }
     });
@@ -147,6 +160,10 @@
   window.addEventListener('blur',()=>{ if (drag) { drag=null; stage.classList.remove('is-dragging'); paint(); } });
   if ('ResizeObserver' in window) new ResizeObserver(()=>paint()).observe(stage);
   else window.addEventListener('resize',()=>paint());
-  const remembered = records.findIndex(record=>record.url===history.state?.nubricPortfolio);
+  const remembered = records.findIndex(record=>record.url===history.state?.[historyKey]);
   select(remembered<0 ? 0 : remembered);
+  if (compact) {
+    player.querySelector('.flow-controls').hidden = false;
+    player.querySelector('.home-gallery-fallback').hidden = true;
+  }
 })();
