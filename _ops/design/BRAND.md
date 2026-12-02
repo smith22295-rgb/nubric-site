@@ -1,45 +1,24 @@
 # Nubric website design brief
 
-## Purpose
+## The studio
 
-Help a small-business owner understand the available services, see convincing real work, and start a free consultation. Local roots in Venice, Florida; projects may be anywhere in the US. Professional independent studio, approachable communication, practical custom software capability.
+Nubric is an independent web and software studio in Venice, Florida. The public homepage opens on an illuminated pixel and pulls back to a working laptop on a walnut desk. Its headline is “Your story, pixel by pixel.” Visitors can switch the project on the laptop, open its portfolio entry, browse services or get in touch. On small screens the photograph sits above the headline. Keep the opening skippable, replayable and still by default when a visitor prefers reduced motion.
 
-## Preserve
+Use warm paper (#f7f4ee), dark ink (#20231f), muted supporting text (#52574e), and rust (#a54120). Preserve the original orange Nubric mark. Set copy and controls in locally hosted Instrument Sans, with Georgia italic for the editorial accent. Let the real websites, the studio photograph and the family portrait carry the imagery.
 
-- Hero: “A website that feels like your business.”
-- Logo and its original colors.
-- Orange accent #f38432; dark section background #1b2b3e. Text navy #142c40.
-- The Services & pricing dropdown on desktop and the same primary service routes in the mobile menu. Both are native disclosures with keyboard access.
-- The album-style flipbook portfolio, with mirrored reflections, soft ground lighting, depth and shadows, touch, keyboard and visible controls. Retain the reflective presentation when refining the rest of the site.
-- Approved family portrait and accurate, existing testimonials.
-- Website prices $299 / $499 / $699 and shops $699 / $999 / $1,699 / $2,499, until Adam changes them.
-- Business Launch $699 and its existing two-payee breakdown. Do not silently change inclusions or recurring costs during design work.
-- App support, legal pages, consent-controlled analytics and the existing HTTPS inquiry form.
+## Navigation and work
 
-Homepage sequence: lead with the website offer, starting price and consultation beside a reflective cover-flow carousel, starting with Yonder Maps. Give the center preview room, with angled side previews and reflections fading into the navy background. Link the selected project to its case study and support swipe, arrow buttons and keyboard navigation. Follow with the three service paths, the Business Launch bundle, a brief explanation of the process, design freedom and communication, and the optional patio planner. On phones, put the offer and actions before the carousel. Keep the portfolio, custom tools and contact one click away.
+The studio, portfolio, services, about and contact views each have a normal HTML address. The Services link and adjacent dropdown work on desktop and mobile. Service guides, project case studies, the existing interactive demos, service areas and app support should be reachable by ordinary links.
 
-## Visual direction: an open studio
+The portfolio uses a reflective cover-flow carousel with visible arrows, touch and keyboard support. Selecting another screenshot changes the reflection as well. Without JavaScript, visitors can follow each project link. Keep the Yonder Maps lettering animation aligned with its image on the laptop.
 
-Real projects are the main visual material. Use an expansive, upright project presentation, restrained orange accents, clear typography, and navy service chapters. Avoid faux browser windows, stacked shadows and decorative containers around every section. Keep the outdoor visualizer as a practical interactive example with honest concept labeling.
+## Commercial and publishing details
 
-Palette roles: paper #ffffff; ink #142c40; section navy #1b2b3e; orange #f38432; supporting text #506477; surface #edf3f8. Use navy text on orange. On navy, use white headings and pale blue supporting text. Links must remain recognizable without color alone.
+- Websites start at $299, $499 and $699. Shopify tiers are $699, $999, $1,699 and $2,499.
+- Business Launch is $699. Its price explanation distinguishes the Nubric invoice from the client's covered first-year domain and mailbox bills. Preserve the terms when changing the design.
+- Introduce iOS work in Services with HourMark. Keep support, privacy, terms and account-deletion pages for both apps at their existing URLs.
+- Keep the approved family portrait and the attributed Harmony feedback. The About page focuses on Adam's web and software work.
+- Preserve consent-controlled analytics, the protected inquiry forms and their confirmation page. Footer links should include privacy choices and the understated Nubric credit.
+- Keep production assets for the cinematic pages in `assets/pixel/`. Existing demos and detailed reference pages retain their dedicated assets.
 
-Typography: locally hosted Instrument Sans for display/headings, Public Sans for body and controls. Use a moderate heading weight and slightly tighter display tracking. Body tracking is normal. Main body 16–18px, supporting labels normally 13–14px, essential control text at least 14px. Avoid a blanket tiny-text treatment on mobile. Scale headings with clamp; allow natural line wrapping. Open font licenses live beside the font files.
-
-Layout: maximum shared width 1280px; desktop side gutters 48px, mobile 20px. Spacing based on 8px steps, with 64–96px major desktop sections and 40–56px on mobile. Page intros put the headline and a concise explanation side by side where space permits; service choices or work should enter the first screen.
-
-Interior pages: use a descriptive title and a short introduction. Lead pricing and custom tools pages with a navy band, and use a pale blue band for contact, support and process. Keep the portfolio opening white so the reflective carousel reads clearly. Use actual project screenshots in the service directory and make each service card a single link. Keep the Business Launch payment example visible and give the inquiry form priority in both the layout and the keyboard order.
-
-Business Launch uses a warm ivory presentation and a labeled sample showing the website, logo and cards as a coordinated design. Keep the $699 combined price and payment link together near the primary action. Label demonstration rates and guided chat examples so visitors can tell what is being simulated.
-
-Components: modest 8–16px corners for functional surfaces; chapter corners up to 32px. One clear primary action. Keep secondary actions as readable text links. Underlines and focus outlines remain visible. Mobile targets at least 44px where practical, form inputs at least 16px.
-
-Motion: no autoplay or forced scrolling. A short transition on project selection or expansion is enough. Match reduced-motion preferences. Content must be present before JavaScript enhancement.
-
-## Source and release
-
-The shared `assets/studio-design.css` stylesheet is the canonical visual system. `site.css` and feature styles provide the underlying component behavior. Publish an immutable fingerprint and update references together. Keep old fingerprints for cached pages. Do not keep adding page-wide patch stylesheets to override the same components. The homepage planner shares the existing `assets/outdoor-demo.js` controller with Custom Tools & AI. Existing gallery, process and business-tool controllers remain in use.
-
-Before release, run `_ops/security/verify.py` and relevant interaction checks. Inspect homepage, services, a pricing page, portfolio, a project detail, custom tools, contact and mobile navigation. Check service prices and preservation of legal/form/analytics behavior. Save desktop/mobile proofs and report limitations honestly.
-
-Client Desk records and notes are outside this public website. Only log work in Client Desk when Adam explicitly requests it.
+Before publishing, run `python _ops/security/verify.py`, inspect mobile and desktop pages, and verify navigation, the opening, portfolio selections, pricing and form validation. New indexable routes need their own canonical address and an entry in `sitemap.xml`.

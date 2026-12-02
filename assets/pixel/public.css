@@ -1,0 +1,32 @@
+.service-navigation { position: relative; display: flex; align-items: center; gap: 2px; }
+.service-navigation summary { display: grid; place-items: center; min-width: 32px; min-height: 44px; border-radius: 6px; list-style: none; font-size: 0; }
+.service-navigation summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); }
+.service-navigation details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.service-navigation summary::-webkit-details-marker { display: none; }
+.service-navigation summary:hover, .service-navigation details[open] summary { background: #e9e3d8; }
+.service-pop { position: absolute; z-index: 8; top: 100%; left: 0; width: 214px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 25px #2824151c; }
+.mast .service-pop a { display: block; padding: 8px 10px; }
+.service-pop a:hover, .service-pop a:focus-visible { background: #e9e3d8; border-radius: 5px; }
+.studio-credit { display: block; margin-top: 4px; }
+.studio-credit a, .founder-photo figcaption a { text-decoration: underline; }
+.founder-photo figcaption a { margin-left: .75em; }
+.contact.inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(30px,6vw,100px); }
+.contact .email { font-size: clamp(22px,3.3vw,55px); }
+.brief-form { min-width: 0; padding: clamp(20px,3.2vw,40px); border: 1px solid var(--line); border-radius: 12px; background: #fffdfa; }
+.brief-form h2 { font-size: clamp(23px,2.3vw,36px); letter-spacing: -.045em; line-height: 1.15; margin: 0 0 .35em; }
+.brief-form label, .brief-form summary { display: block; margin: .8rem 0 .35rem; font-weight: 600; }
+.brief-form summary { text-decoration: underline; }
+.brief-form label span, .brief-form summary span, .brief-form .fine { font-size: .83rem; font-weight: 400; color: var(--quiet); }
+.brief-form :is(input:not([type=hidden]),textarea,select) { width: 100%; min-height: 44px; padding: 10px; border: 1px solid #a59f94; border-radius: 5px; color: var(--ink); background: white; font: inherit; }
+.brief-form textarea { resize: vertical; }
+.brief-form .form-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.brief-form .button { margin: 20px 0 10px; padding: 12px 20px; color: white; background: var(--ink); border: 0; border-radius: 24px; }
+.brief-form #brief-status:not(:empty) { padding: .5em 0; }
+@media (max-width: 800px) {
+  .contact.inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .mast nav { gap: clamp(13px,5vw,25px); }
+  .service-pop { left: auto; right: -32px; }
+  .service-navigation summary { min-width: 32px; }
+}
