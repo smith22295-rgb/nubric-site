@@ -30,6 +30,8 @@ Layout: maximum shared width 1280px; desktop side gutters 48px, mobile 20px. Spa
 
 Interior pages: use a descriptive title and a short introduction. Lead pricing and custom tools pages with a navy band, and use a pale blue band for contact, support and process. Keep the portfolio opening white so the reflective carousel reads clearly. Use actual project screenshots in the service directory and make each service card a single link. Keep the Business Launch payment example visible and give the inquiry form priority in both the layout and the keyboard order.
 
+Business Launch uses a warm ivory presentation and a labeled sample showing the website, logo and cards as a coordinated design. Keep the $699 combined price and payment link together near the primary action. Label demonstration rates and guided chat examples so visitors can tell what is being simulated.
+
 Components: modest 8–16px corners for functional surfaces; chapter corners up to 32px. One clear primary action. Keep secondary actions as readable text links. Underlines and focus outlines remain visible. Mobile targets at least 44px where practical, form inputs at least 16px.
 
 Motion: no autoplay or forced scrolling. A short transition on project selection or expansion is enough. Match reduced-motion preferences. Content must be present before JavaScript enhancement.

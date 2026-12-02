@@ -1,34 +1,31 @@
 (() => {
   'use strict';
   const dollars = (cents) => new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:0, maximumFractionDigits:2}).format(cents / 100);
-  const homeSizes = {compact:{label:'up to 1,500 sq ft',cents:17900},standard:{label:'1,501–2,500 sq ft',cents:24900},large:{label:'2,501–3,500 sq ft',cents:32900}};
-  function calculateEstimate(input) {
-    const errors = {}, items = [];
-    const area = Number(input.area), count = Number(input.windowCount);
-    if (input.driveway === true) {
-      if (!Number.isInteger(area) || area < 100 || area > 3000) errors.area = 'Enter a driveway area from 100 to 3,000 whole square feet.';
-      else items.push({key:'driveway',label:`Driveway cleaning (${area.toLocaleString('en-US')} sq ft)`,cents:Math.max(15000,area * 22)});
-    }
-    if (input.house === true) {
-      if (!Object.hasOwn(homeSizes,input.homeSize)) errors.homeSize = 'Choose a home size.';
-      else items.push({key:'house',label:`House wash (${homeSizes[input.homeSize].label})`,cents:homeSizes[input.homeSize].cents});
-    }
-    if (input.windows === true) {
-      if (!Number.isInteger(count) || count < 1 || count > 40) errors.windowCount = 'Enter between 1 and 40 whole windows.';
-      else items.push({key:'windows',label:`Exterior windows (${count})`,cents:count * 800});
-    }
-    if (![input.driveway,input.house,input.windows].some(value => value === true)) errors.selection = 'Choose at least one service to build an estimate.';
-    if (Object.keys(errors).length) return {valid:false,errors,items:[],totalCents:null,summary:''};
-    const totalCents = items.reduce((total,item) => total + item.cents,0);
-    return {valid:true,errors,items,totalCents,summary:`Requested work: ${items.map(item => item.label.toLowerCase()).join('; ')}. Sample estimate: ${dollars(totalCents)}.`};
+  const turnoverRates = {1: 10500, 2: 13500, 3: 17000, 4: 21000};
+  const turnoverExtras = [
+    {key: 'linens', label: 'Fresh linens', cents: 2500},
+    {key: 'patio', label: 'Patio reset', cents: 2000},
+    {key: 'sameDay', label: 'Same-day turnover', cents: 3500},
+  ];
+
+  function calculateEstimate(bedrooms, selectedExtras) {
+    if (!Object.hasOwn(turnoverRates, bedrooms)) return null;
+
+    const items = [
+      {label: bedrooms + '-bedroom turnover', cents: turnoverRates[bedrooms]},
+      ...turnoverExtras.filter(extra => selectedExtras.has(extra.key)),
+    ];
+    const totalCents = items.reduce((total, item) => total + item.cents, 0);
+    return {items, totalCents};
   }
+
   const option = (id,label) => ({id,label});
   function startIntake() {
-    return {step:'start',route:null,details:{},complete:false,reply:'Away for the season or getting ready to come back? What can I help you plan?',choices:[option('watch','Home watch while I’m away'),option('pool','Pool care'),option('return','Getting ready to return'),option('person','I’d rather talk to someone')]};
+    return {step:'start',route:null,details:{},complete:false,reply:'Hi! I can help with home watch, pool care or a check before you arrive. What do you need?',choices:[option('watch','Home watch while I’m away'),option('pool','Pool care'),option('return','Getting ready to return'),option('person','I’d rather talk to someone')]};
   }
   function intakeSummary(state) {
     const d=state.details;
-    if (!state.complete) return 'Try the conversation to see the inquiry take shape.';
+    if (!state.complete) return 'The inquiry fills in as you answer.';
     if (state.route==='watch') return `Home watch for a ${d.Property.toLowerCase()}, with ${d.Visits.toLowerCase()}.${d.Extras ? ' Include pool care.' : ''}`;
     if (state.route==='pool') return `${d.Schedule} pool care for ${d.Pool==='Screened pool' ? 'a screened' : 'an open-air'} pool.`;
     if (state.route==='return') return `A pre-arrival home check. Arrival: ${d.Arrival.toLowerCase()}.${d.Extras ? ' Include a pool check.' : ''}`;
@@ -91,26 +88,59 @@
   ['pointerdown','keydown','wheel','touchstart'].forEach(type=>window.addEventListener(type,()=>{visitorInteracted=true;},{once:true,passive:true}));
   window.addEventListener('load',()=>requestAnimationFrame(()=>{if(!visitorInteracted)restoreHash();}),{once:true});
 
-  const estimateForm=$('[data-estimate-form]'), estimateReview=$('[data-estimate-review]'), estimateRequest=$('#estimate-request');
-  const checks={driveway:estimateForm.elements.driveway,house:estimateForm.elements.house,windows:estimateForm.elements.windows};
-  const fields={driveway:estimateForm.elements.area,house:estimateForm.elements.homeSize,windows:estimateForm.elements.windowCount};
-  function closeEstimate(){estimateRequest.hidden=true;estimateReview.setAttribute('aria-expanded','false');estimateReview.textContent='Review the sample request';}
-  function updateEstimate(){
-    Object.entries(checks).forEach(([key,checkbox])=>{fields[key].disabled=!checkbox.checked;$(`[data-estimate-field="${key}"]`).hidden=!checkbox.checked;const marker=$(`[data-estimate-marker="${key}"]`);marker.setAttribute('aria-pressed',String(checkbox.checked));marker.querySelector('span').textContent=checkbox.checked?'✓':'+';});
-    const result=calculateEstimate({driveway:checks.driveway.checked,house:checks.house.checked,windows:checks.windows.checked,area:fields.driveway.value,homeSize:fields.house.value,windowCount:fields.windows.value});
-    [['driveway','area'],['house','homeSize'],['windows','windowCount']].forEach(([key,error])=>fields[key].setAttribute('aria-invalid',String(Boolean(result.errors[error]))));
-    const error=$('[data-estimate-error]');error.hidden=result.valid;error.textContent=Object.values(result.errors).join(' ');
-    $('[data-estimate-total]').textContent=result.valid?dollars(result.totalCents):'—';
-    Object.keys(checks).forEach(key=>{const item=result.items.find(item=>item.key===key);$(`[data-line-price="${key}"]`).textContent=item?dollars(item.cents):'';});
-    estimateReview.disabled=!result.valid;$('[data-estimate-summary]').textContent=result.summary;
-    if(!result.valid)closeEstimate();
+  function detailRow(label, value) {
+    const row = document.createElement('div');
+    const term = document.createElement('dt');
+    const detail = document.createElement('dd');
+    term.textContent = label;
+    detail.textContent = value;
+    row.append(term, detail);
+    return row;
   }
-  estimateForm.addEventListener('submit',event=>event.preventDefault());
-  estimateForm.addEventListener('input',updateEstimate);estimateForm.addEventListener('change',updateEstimate);
-  $$('[data-estimate-marker]').forEach(marker=>marker.addEventListener('click',()=>{const control=checks[marker.dataset.estimateMarker];control.checked=!control.checked;updateEstimate();}));
-  $('[data-estimate-reset]').addEventListener('click',()=>{estimateForm.reset();closeEstimate();updateEstimate();});
-  estimateReview.addEventListener('click',()=>{const open=estimateRequest.hidden;estimateRequest.hidden=!open;estimateReview.setAttribute('aria-expanded',String(open));estimateReview.textContent=open?'Close the sample request':'Review the sample request';if(open)estimateRequest.scrollIntoView({block:'nearest',behavior:'instant'});});
-  $('.estimate-markers').hidden=false;updateEstimate();
+
+  const estimateForm = $('[data-estimate-form]');
+  const estimateReview = $('[data-estimate-review]');
+  const estimateRequest = $('#estimate-request');
+  function showEstimateRequest(open) {
+    estimateRequest.hidden = !open;
+    estimateReview.setAttribute('aria-expanded', String(open));
+    estimateReview.textContent = open ? 'Close request preview' : 'Preview the request';
+  }
+
+  function updateEstimate() {
+    const choices = new FormData(estimateForm);
+    const result = calculateEstimate(choices.get('bedrooms'), choices);
+    estimateReview.disabled = !result;
+    if (!result) {
+      $('[data-estimate-total]').textContent = '—';
+      $('[data-estimate-compact-total]').textContent = '—';
+      $('[data-estimate-lines]').replaceChildren();
+      showEstimateRequest(false);
+      return;
+    }
+
+    const total = dollars(result.totalCents);
+    $('[data-estimate-total]').textContent = total;
+    $('[data-estimate-compact-total]').textContent = total;
+    $('[data-estimate-lines]').replaceChildren(...result.items.map(item => detailRow(item.label, dollars(item.cents))));
+    const work = result.items.map(item => item.label.toLowerCase()).join(', ');
+    $('[data-estimate-summary]').textContent = 'Requested: ' + work + '. Sample estimate: ' + total + ' per visit.';
+  }
+
+  estimateForm.addEventListener('submit', event => event.preventDefault());
+  estimateForm.addEventListener('change', updateEstimate);
+  $('[data-estimate-reset]').addEventListener('click', () => {
+    estimateForm.reset();
+    showEstimateRequest(false);
+    updateEstimate();
+  });
+  estimateReview.addEventListener('click', () => {
+    const open = estimateRequest.hidden;
+    showEstimateRequest(open);
+    if (open) estimateRequest.scrollIntoView({block: 'nearest', behavior: 'instant'});
+  });
+  updateEstimate();
+
 
   let intake=startIntake();
   const transcript=$('[data-assistant-transcript]'), choices=$('[data-assistant-choices]');
@@ -119,8 +149,7 @@
     choices.replaceChildren();intake.choices.forEach(choice=>{const button=document.createElement('button');button.type='button';button.dataset.intakeAction=choice.id;button.textContent=choice.label;choices.append(button);});
     const details=$('[data-handoff-details]');details.replaceChildren();
     const entries=Object.entries(intake.details);if(!entries.length)entries.push(['Service','Waiting for a choice']);
-    entries.forEach(([key,value])=>{const row=document.createElement('div'),name=document.createElement('dt'),content=document.createElement('dd');name.textContent=key;content.textContent=value;row.append(name,content);details.append(row);});
-    $('[data-handoff-heading]').textContent=intake.complete?'One clear request.':'Your request takes shape.';
+    details.append(...entries.map(([key, value]) => detailRow(key, value)));
     $('[data-handoff-summary]').textContent=intakeSummary(intake);$('[data-handoff-ready]').hidden=!intake.complete;
     if(focus)choices.firstElementChild?.focus({preventScroll:true});
   }
