@@ -1,0 +1,33 @@
+.area-page {
+  max-width: 1280px; margin-inline: auto; padding: clamp(26px,4vw,56px) var(--margin) clamp(46px,6vw,88px);
+}
+.area-crumbs, .area-inline-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.area-crumbs { color: var(--quiet); font-size: 14px; gap: 9px; margin-bottom: clamp(20px,4vw,52px); }
+.area-hero, .area-details, .area-hub-intro {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: clamp(28px,5vw,76px);
+}
+.area-page h1 { font-size: clamp(42px,5.1vw,76px); font-weight: 500; letter-spacing: -.065em; line-height: 1.02; margin: 0 0 .3em; }
+.area-page h1 em { color: var(--rust); }
+.area-page h2 { font-size: clamp(24px,2.5vw,36px); letter-spacing: -.045em; line-height: 1.15; margin-bottom: .45em; }
+.area-page p, .area-cities small { color: var(--quiet); line-height: 1.6; max-width: 59ch; }
+.area-page .button { margin-top: 20px; background: var(--ink); color: var(--paper); }
+.area-page .button:hover { background: var(--rust); color: white; }
+.area-example { margin: 0; min-width: 0; background: #fffcf6; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.area-example img { display: block; width: 100%; height: auto; }
+.area-example figcaption { padding: 16px 20px; border-top: 1px solid var(--line); }
+.area-example figcaption p { margin: .35em 0 .65em; font-size: 15px; }
+.area-details { align-items: start; margin-block: clamp(34px,5vw,64px); padding-block-start: 28px; border-top: 1px solid var(--line); }
+.area-page .area-price { font-weight: 600; color: var(--rust); margin-bottom: .45em; }
+.area-contact { background: #ede7db; border-radius: 5px; padding: clamp(22px,3vw,38px); }
+.area-inline-links { margin-top: 12px; }
+.area-page .text-link { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; }
+.area-cities { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 24px; margin: 32px 0; }
+.area-cities a { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 5px 10px; text-decoration: none; padding: 18px 0; border-top: 1px solid var(--line); }
+.area-cities strong { font-size: 20px; font-weight: 550; }
+.area-cities small { grid-column: 1; font-size: 15px; }
+.area-cities .area-arrow { grid-area: 1/2; color: var(--rust); }
+.area-cities a:is(:hover,:focus-visible) strong { color: var(--rust); text-decoration: underline; }
+@media(max-width:760px) {
+  .area-hero,.area-details,.area-hub-intro,.area-cities { grid-template-columns: 1fr; }
+  .area-hub-intro { gap: 0; }
+}

@@ -64,6 +64,9 @@ h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:500}em{font-family:Georgia,"Times Ne
 .intro{max-width:365px;font-size:clamp(16px,1.35vw,22px);line-height:1.48;color:#f2ebe3}
 .button{display:inline-flex;align-items:center;gap:24px;min-height:44px;border-radius:30px;padding:12px 20px;text-decoration:none;font-size:15px;font-weight:600}
 .light{background:#fff7e6;color:#27251f;margin-top:30px}
+.hero-prices{margin-top:.65em;color:#fff2df;font-size:clamp(14px,1.15vw,17px)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;margin-top:20px}
+.hero-actions .light{margin:0}.hero-actions .work-link{display:inline-flex;align-items:center;min-height:44px;color:#fff7e6;font-weight:550}
 .film-transport{--display:inline-flex;align-items:center;position:absolute;right:var(--margin);bottom:22px;background:#201e1bf2;color:#fff6e8;border:1px solid #ffffff60;border-radius:99px;padding-right:14px}
 .film-control{display:inline-flex;align-items:center;gap:8px;color:inherit;font-size:13px;min-height:42px;border:0;background:none;border-radius:99px;padding:8px 12px}
 .scrub{margin:0 0 0 2px;width:65px;min-height:36px;accent-color:#f8b270;cursor:ew-resize}

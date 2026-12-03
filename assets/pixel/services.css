@@ -118,6 +118,13 @@
 .price-list { margin: 0; }.price-list > div { display: grid; grid-template-columns: minmax(170px,.42fr) 1fr; gap: 25px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .price-list > div:last-child { border-bottom: 0; }.price-list dt { font-size: 18px; font-weight: 600; }.price-list b { display: block; color: var(--rust); font-weight: 500; }.price-list dd { margin: 0; }
 .guide-end { margin-top: 0; }.guide-end a { white-space: nowrap; }
+.guide-email { display:inline-flex;align-items:center;min-height:44px;margin-left:16px;font-size:15px; }
+.plan-inquiry, .demo-link { display:table;padding-block:9px;font-weight:600; }
+.shop-finder a { display:inline-flex;align-items:center;min-height:44px; }
+.shop-table th a { display:inline-flex;align-items:center;min-height:32px; }
+.brief-form .brief-selection { margin:12px 0;color:var(--rust); }
+.launch-details { margin-top:14px; }
+.launch-details summary { font-weight:600; text-decoration:underline; text-underline-offset:.24em; padding-block:7px; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .launch-feature img, .build-menu i { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
   .launch-feature:is(:hover,:focus-visible) img { transform: scale(1.025); }

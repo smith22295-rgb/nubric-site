@@ -102,20 +102,34 @@
   if (brief) {
     const field = name => document.getElementById('brief-' + name);
     const service = field('service');
-    const preset = new URLSearchParams(window.location.search).get('service');
+    const query = new URLSearchParams(window.location.search);
+    const preset = query.get('service');
     if ([...service.options].some(o => o.value === preset)) {
       service.value = preset;
       service.closest('details')?.setAttribute('open', '');
     }
-    const feature = new URLSearchParams(window.location.search).get('feature');
+    const feature = query.get('feature');
     const demoNames = ['Before-and-after slider','Interactive lighting and depth','Animated content reveal','Content website with advertising','Product builder','Cover-flow gallery','Outdoor-living visualizer','Service estimate tool'];
     const canPrefill = !field('notes').value.trim();
     if (canPrefill && demoNames.includes(feature)) field('notes').value = `I liked the ${feature.toLowerCase()} demo. I would like to discuss something similar for my website.\n\nMy idea:\n`;
     if (canPrefill && feature === 'SEO and local visibility') field('notes').value = 'I would like help with SEO and local search visibility.\n\nMy website and goals:\n';
     if (canPrefill && feature === 'AI assistant') field('notes').value = 'I would like to discuss an AI assistant for my website.\n\nMy idea:\n';
+    const count = query.get('products');
+    if (!field('notes').value && /^shop(?:10|25|50|100|custom)$/.test(service.value) &&
+        /^[1-9]\d*$/.test(count || '') && Number.isSafeInteger(Number(count))) {
+      field('notes').value = 'I plan to launch with ' + count + (count === '1' ? ' product.' : ' products.');
+    }
     const send = document.getElementById('send-brief');
     const status = document.getElementById('brief-status');
-    const describeService = () => { field('service-description').value = [...service.options].find(o => o.value === service.value)?.textContent || 'Not sure yet'; };
+    const summary = brief.querySelector('[data-service-summary]');
+    const describeService = () => {
+      const label = service.selectedOptions[0].textContent;
+      field('service-description').value = label;
+      if (summary) {
+        summary.hidden = service.value === 'unsure';
+        summary.querySelector('strong').textContent = label;
+      }
+    };
     describeService(); service.addEventListener('change', describeService);
     brief.addEventListener('submit', e => {
       if (field('website').value) { e.preventDefault(); return; }

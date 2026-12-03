@@ -84,7 +84,7 @@
     screen.alt = entry.textContent + " on the studio laptop";
     find(".tray-intro p").textContent = entry.textContent;
     const detail = find(".desk-detail");
-    detail.href = "/work/#" + id;
+    detail.href = entry.href;
     detail.setAttribute("aria-label", "View project: " + entry.textContent);
   }
   function render(now) {
@@ -182,7 +182,7 @@
       finish();
     }
   });
-  heroCopy.querySelector("a").addEventListener("focus", () => {
+  heroCopy.addEventListener("focusin", () => {
     if (!heroCopy.inert) finish();
   });
   find(".skip-link").addEventListener("click", event => {
