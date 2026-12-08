@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://apis.google.com; script-src-attr 'none'; style-src 'self'; img-src 'self'; connect-src https://poolbizz-owner-setup.smith22295.workers.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://poolbizz-41cb6.firebaseapp.com; frame-src https://poolbizz-41cb6.firebaseapp.com; worker-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Owner setup · PoolBizz</title>
+  <link rel="icon" type="image/png" href="./brand.png">
+  <link rel="stylesheet" href="./owner-sign-in.css">
+  <script type="module" src="./owner-web.js"></script>
+</head>
+<body>
+  <main data-owner-auth data-setup-endpoint="https://poolbizz-owner-setup.smith22295.workers.dev/api/owner-session" class="sign-in">
+    <header><img src="./brand.png" alt="" width="46" height="46"><span>PoolBizz</span></header>
+    <h1>Sign in</h1>
+    <p id="sign-in-intro">Use the same owner account on your computer and iPhone.</p>
+    <div id="sign-in-actions" hidden>
+      <div id="social-sign-in" hidden>
+        <button type="button" data-provider="google">Continue with Google</button>
+        <button type="button" data-provider="apple">Continue with Apple</button>
+      </div>
+      <form id="email-sign-in">
+        <label>Email<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required maxlength="128"></label>
+        <button type="submit" class="primary">Sign in with email</button>
+        <button type="button" class="text-button" id="forgot-password">Forgot password?</button>
+      </form>
+    </div>
+    <div id="auth-step" hidden></div>
+    <p id="sign-in-status" role="status" aria-live="polite">Checking your sign-in…</p>
+    <noscript>Enable JavaScript to sign in.</noscript>
+  </main>
+  <main class="sign-in" data-branded-setup-complete hidden>
+    <header><img src="./brand.png" alt="" width="46" height="46"><span>PoolBizz</span></header>
+    <h1 tabindex="-1">Owner sign-in verified</h1>
+    <p>Return to the PoolBizz app and sign in with the method you just used.</p>
+    <section id="owner-setup-methods" hidden>
+      <h2>Sign-in methods</h2>
+      <button type="button" data-owner-link="google">Link Google</button>
+      <button type="button" data-owner-link="apple">Link Apple</button>
+      <p data-owner-link-status role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

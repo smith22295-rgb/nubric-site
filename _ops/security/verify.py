@@ -53,20 +53,30 @@ for relative in files:
     require(len(policies)==1,relative+': needs one browser content security policy.')
     if not policies:continue
     directives={segment.split()[0]:segment.split()[1:] for segment in policies[0].split(';') if segment.strip()}
-    for key in ['default-src','object-src','base-uri','frame-src','worker-src']:
+    poolbizz_setup=relative=='poolbizz/setup/index.html'
+    for key in ['default-src','object-src','base-uri','worker-src']:
         require(directives.get(key)==["'none'"],relative+': '+key+' must be disabled.')
+    auth_frame=['https://poolbizz-41cb6.firebaseapp.com'] if poolbizz_setup else ["'none'"]
+    require(directives.get('frame-src')==auth_frame,relative+': unexpected frame policy.')
     require(directives.get('script-src-attr')==["'none'"],relative+': inline event handlers must be disabled.')
     require("'self'" in directives.get('script-src',[]) and not any(x in directives.get('script-src',[]) for x in ["'unsafe-inline'","'unsafe-eval'",'*','https:']),relative+': script policy allows broad or unsafe execution.')
-    require(all(value in ["'self'",'https://www.googletagmanager.com'] or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='",value) for value in directives.get('script-src',[])),relative+': unapproved script source.')
+    allowed_scripts=["'self'",'https://apis.google.com'] if poolbizz_setup else ["'self'",'https://www.googletagmanager.com']
+    require(all(value in allowed_scripts or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='",value) for value in directives.get('script-src',[])),relative+': unapproved script source.')
+    if poolbizz_setup:
+        auth_network={'https://poolbizz-owner-setup.smith22295.workers.dev','https://identitytoolkit.googleapis.com',
+                      'https://securetoken.googleapis.com','https://poolbizz-41cb6.firebaseapp.com'}
+        require(set(directives.get('connect-src',[]))==auth_network,relative+': unexpected owner setup API or auth provider.')
     require(not p.handlers,relative+': inline event handler found.')
-    require(any(m.get('name')=='referrer' and m.get('content')=='strict-origin-when-cross-origin' for m in p.meta),relative+': needs an explicit privacy-preserving referrer policy.')
+    referrer='no-referrer' if poolbizz_setup else 'strict-origin-when-cross-origin'
+    require(any(m.get('name')=='referrer' and m.get('content')==referrer for m in p.meta),relative+': needs an explicit privacy-preserving referrer policy.')
     first_resource=re.search(r'<(?:script|link|style)\b',text,re.I)
     policy_position=text.find('http-equiv="Content-Security-Policy"')
     require(not first_resource or policy_position<first_resource.start(),relative+': policy appears after resource loading.')
     require(not any(url.startswith(('http:','javascript:','//')) for url in p.resources),relative+': insecure or executable resource/link URL.')
     for script in p.scripts:
         if script['src']:
-            require(script['src'].startswith('/assets/') and not script['src'].startswith('//'),relative+': unexpected remote script tag.')
+            expected_source=script['src']=='./owner-web.js' if poolbizz_setup else script['src'].startswith('/assets/')
+            require(expected_source,relative+': unexpected script tag source.')
         else:
             require(script['type'] in ['application/ld+json','application/json'],relative+': executable inline script.')
             if script['body']:
