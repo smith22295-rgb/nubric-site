@@ -5695,6 +5695,9 @@ async function sendEmailVerification(user, actionCodeSettings) {
     await user.reload();
   }
 }
+function setPersistence(auth2, persistence) {
+  return getModularInstance(auth2).setPersistence(persistence);
+}
 function onIdTokenChanged(auth2, nextOrObserver, error, completed) {
   return getModularInstance(auth2).onIdTokenChanged(nextOrObserver, error, completed);
 }
@@ -8465,7 +8468,7 @@ function ownerCookie(method, token) {
   const headers = { "X-PoolBizz-Request": "owner-session" };
   if (token) headers.Authorization = `Bearer ${token}`;
   if (method === "POST" && settings.inviteSetup && ownerInvite) headers["X-PoolBizz-Owner-Invite"] = ownerInvite;
-  return fetch(base, { method, headers, cache: "no-store" });
+  return fetch(base, { method, headers, cache: "no-store", credentials: brandedComplete ? "omit" : "same-origin" });
 }
 var invitationFragment = () => new URLSearchParams(location.hash.slice(1)).get("invite");
 function loadOwnerInvite() {
@@ -8473,6 +8476,10 @@ function loadOwnerInvite() {
   const validInvite = /^[A-Za-z0-9_-]{43}$/.test(fragment ?? "") ? fragment : "";
   if (fragment !== null) history.replaceState(null, "", location.pathname);
   try {
+    if (brandedComplete) {
+      sessionStorage.removeItem(inviteStorageKey);
+      return validInvite;
+    }
     if (fragment !== null) {
       sessionStorage.removeItem(inviteStorageKey);
       if (validInvite) sessionStorage.setItem(inviteStorageKey, validInvite);
@@ -8766,11 +8773,12 @@ async function showDesk() {
 }
 try {
   if (brandedComplete && window.top !== window.self) throw new Error("Open owner setup directly.");
+  if (brandedComplete) ownerInvite = loadOwnerInvite();
   const response = await fetch(`${base}/config`, { cache: "no-store" });
   if (!response.ok) throw new Error("Sign-in configuration unavailable");
   settings = await response.json();
   if (settings.inviteSetup) {
-    ownerInvite = loadOwnerInvite();
+    if (!brandedComplete) ownerInvite = loadOwnerInvite();
     window.addEventListener("hashchange", () => {
       if (invitationFragment() !== null) location.reload();
     });
@@ -8780,6 +8788,7 @@ try {
     persistence: [indexedDBLocalPersistence, browserLocalPersistence],
     popupRedirectResolver: browserPopupRedirectResolver
   });
+  if (brandedComplete) await setPersistence(auth, inMemoryPersistence);
   await auth.authStateReady();
   if (completedSetup) await showSetupComplete();
   else if (root) await showLogin();
