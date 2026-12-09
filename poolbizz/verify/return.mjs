@@ -1,0 +1,53 @@
+const landing = 'https://nubric.dev/poolbizz/verify/';
+const firebaseAction = 'https://poolbizz-41cb6.firebaseapp.com/__/auth/action';
+const destinations = {
+  setup: 'https://nubric.dev/poolbizz/setup/',
+  desk: 'https://poolbizz.nubric.dev/',
+  mobile: 'dev.nubric.poolbizz://owner-email-link',
+};
+
+export function returnDestination(href) {
+  if (typeof href !== 'string' || href.length > 4096) return null;
+  let action, target;
+  try {
+    action = new URL(href);
+    const nested = action.searchParams.get('link');
+    if (nested) action = new URL(nested);
+    target = new URL(action.searchParams.get('continueUrl') ?? href);
+  } catch { return null; }
+  const mode = action.searchParams.get('mode');
+  const proof = action.searchParams.get('oobCode');
+  const client = target.searchParams.get('client');
+  const request = target.searchParams.get('request');
+  if (!/^[A-Za-z0-9_.~-]{12,512}$/.test(proof ?? '')) return null;
+  if (mode === 'signIn' && target.origin + target.pathname === landing &&
+      Object.hasOwn(destinations, client) && /^[a-f0-9]{64}$/.test(request ?? '')) {
+    const fragment = new URLSearchParams({ ownerLink: request, proof });
+    return { destination: destinations[client] + '#' + fragment, opensApp: client === 'mobile' };
+  }
+  const supported = new Set(['resetPassword', 'verifyEmail', 'recoverEmail', 'verifyAndChangeEmail', 'revertSecondFactorAddition']);
+  const apiKey = action.searchParams.get('apiKey');
+  if (!supported.has(mode) || !/^[\w-]{35,60}$/.test(apiKey ?? '')) return null;
+  const url = new URL(firebaseAction);
+  for (const key of ['mode', 'oobCode', 'apiKey', 'continueUrl', 'lang']) {
+    const value = action.searchParams.get(key);
+    if (value) url.searchParams.set(key, value);
+  }
+  return { destination: url.href, opensApp: false };
+}
+
+if (typeof document !== 'undefined') {
+  const result = returnDestination(location.href);
+  const status = document.getElementById('link-status');
+  if (result) {
+    history.replaceState(null, '', location.pathname);
+    if (result.opensApp) {
+      const open = document.getElementById('open-app');
+      open.href = result.destination;
+      open.hidden = false;
+      status.textContent = 'Open PoolBizz on the iPhone where you requested this link.';
+    } else location.replace(result.destination);
+  } else {
+    status.textContent = 'This sign-in link is unavailable. Return to PoolBizz to request a new link.';
+  }
+}
