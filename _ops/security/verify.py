@@ -43,7 +43,7 @@ for relative in files:
     require(path.resolve().is_relative_to(ROOT),'A file escapes the public site root.')
     require(path.name not in ['.env','id_rsa','id_ed25519'] and not (path.name.startswith('.env.') and path.name!='.env.example') and path.suffix.lower() not in ['.pem','.key','.p12','.pfx','.ncard','.zip','.docx','.xlsx'],relative+': private document/key/archive type must not be committed to this public site.')
     require(not any(part in ['Data','Backups','Exports','ClientDesk','OperationsDesk','CardStudio','client-data','.private','Clients'] for part in Path(relative).parts),relative+': private client workspace path.')
-    if path.suffix.lower() not in ['.html','.js','.css','.md','.txt','.json','.xml','.yml','.yaml','.py','.cjs'] or path.stat().st_size>2_000_000:continue
+    if path.suffix.lower() not in ['.html','.js','.mjs','.css','.md','.txt','.json','.xml','.yml','.yaml','.py','.cjs'] or path.stat().st_size>2_000_000:continue
     text=path.read_text(encoding='utf-8',errors='replace')
     for label,pattern in patterns.items():
         for match in re.finditer(pattern,text):errors.append(relative+':'+str(text[:match.start()].count('\n')+1)+': suspected '+label+' (value withheld).')
@@ -54,6 +54,7 @@ for relative in files:
     if not policies:continue
     directives={segment.split()[0]:segment.split()[1:] for segment in policies[0].split(';') if segment.strip()}
     poolbizz_setup=relative=='poolbizz/setup/index.html'
+    poolbizz_verify=relative=='poolbizz/verify/index.html'
     for key in ['default-src','object-src','base-uri','worker-src']:
         require(directives.get(key)==["'none'"],relative+': '+key+' must be disabled.')
     auth_frame=['https://poolbizz-41cb6.firebaseapp.com'] if poolbizz_setup else ["'none'"]
@@ -63,11 +64,14 @@ for relative in files:
     allowed_scripts=["'self'",'https://apis.google.com'] if poolbizz_setup else ["'self'",'https://www.googletagmanager.com']
     require(all(value in allowed_scripts or re.fullmatch(r"'sha256-[A-Za-z0-9+/]{43}='",value) for value in directives.get('script-src',[])),relative+': unapproved script source.')
     if poolbizz_setup:
-        auth_network={'https://poolbizz-owner-setup.smith22295.workers.dev','https://identitytoolkit.googleapis.com',
+        auth_network={'https://poolbizz-api.nubric.dev','https://identitytoolkit.googleapis.com',
                       'https://securetoken.googleapis.com','https://poolbizz-41cb6.firebaseapp.com'}
         require(set(directives.get('connect-src',[]))==auth_network,relative+': unexpected owner setup API or auth provider.')
+    if poolbizz_verify:
+        require(directives.get('connect-src')==["'none'"],relative+': verification handoff must not make network requests.')
+        require(directives.get('script-src')==["'self'"],relative+': verification handoff must use only its own script.')
     require(not p.handlers,relative+': inline event handler found.')
-    referrer='no-referrer' if poolbizz_setup else 'strict-origin-when-cross-origin'
+    referrer='no-referrer' if poolbizz_setup or poolbizz_verify else 'strict-origin-when-cross-origin'
     require(any(m.get('name')=='referrer' and m.get('content')==referrer for m in p.meta),relative+': needs an explicit privacy-preserving referrer policy.')
     first_resource=re.search(r'<(?:script|link|style)\b',text,re.I)
     policy_position=text.find('http-equiv="Content-Security-Policy"')
@@ -75,7 +79,12 @@ for relative in files:
     require(not any(url.startswith(('http:','javascript:','//')) for url in p.resources),relative+': insecure or executable resource/link URL.')
     for script in p.scripts:
         if script['src']:
-            expected_source=script['src']=='./owner-web.js' if poolbizz_setup else script['src'].startswith('/assets/')
+            if poolbizz_setup:
+                expected_source=script['src']=='./owner-web.js?v=email-link-1' and script['type']=='module'
+            elif poolbizz_verify:
+                expected_source=script['src']=='./return.mjs' and script['type']=='module'
+            else:
+                expected_source=script['src'].startswith('/assets/')
             require(expected_source,relative+': unexpected script tag source.')
         else:
             require(script['type'] in ['application/ld+json','application/json'],relative+': executable inline script.')
