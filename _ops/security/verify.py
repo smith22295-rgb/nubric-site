@@ -82,7 +82,7 @@ for relative in files:
             if poolbizz_setup:
                 expected_source=re.fullmatch(r'\./owner-web\.js\?v=email-link-[1-9][0-9]{0,3}',script['src']) and script['type']=='module'
             elif poolbizz_verify:
-                expected_source=script['src']=='./return.mjs?v=owner-setup-3' and script['type']=='module'
+                expected_source=script['src']=='./return.mjs?v=owner-setup-4' and script['type']=='module'
             else:
                 expected_source=script['src'].startswith('/assets/')
             require(expected_source,relative+': unexpected script tag source.')

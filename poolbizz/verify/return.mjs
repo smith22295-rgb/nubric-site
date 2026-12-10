@@ -33,6 +33,11 @@ export function returnDestination(href) {
   const supported = new Set(['resetPassword', 'verifyEmail', 'recoverEmail', 'verifyAndChangeEmail', 'revertSecondFactorAddition']);
   const apiKey = action.searchParams.get('apiKey');
   if (!supported.has(mode) || !/^[\w-]{35,60}$/.test(apiKey ?? '')) return null;
+  const signup = new URL('/signup?verify=1', destinations.desk);
+  if (mode === 'verifyEmail' && target.href === signup.href) {
+    signup.hash = new URLSearchParams({ verifyEmail: proof }).toString();
+    return { destination: signup.href, opensApp: false };
+  }
   const url = new URL(firebaseAction);
   for (const key of ['mode', 'oobCode', 'apiKey', 'continueUrl', 'lang']) {
     const value = action.searchParams.get(key);
