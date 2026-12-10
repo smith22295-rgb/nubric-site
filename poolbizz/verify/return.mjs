@@ -4,6 +4,8 @@ const destinations = {
   setup: 'https://nubric.dev/poolbizz/setup/',
   desk: 'https://poolbizz.nubric.dev/',
   mobile: 'dev.nubric.poolbizz://owner-email-link',
+  'setup-desk': 'https://poolbizz.nubric.dev/',
+  'setup-mobile': 'dev.nubric.poolbizz://owner-email-link',
 };
 
 export function returnDestination(href) {
@@ -23,7 +25,10 @@ export function returnDestination(href) {
   if (mode === 'signIn' && target.origin + target.pathname === landing &&
       Object.hasOwn(destinations, client) && /^[a-f0-9]{64}$/.test(request ?? '')) {
     const fragment = new URLSearchParams({ ownerLink: request, proof });
-    return { destination: destinations[client] + '#' + fragment, opensApp: client === 'mobile' };
+    if (client === 'setup-desk' || client === 'setup-mobile') fragment.set('setup', '1');
+    const destination = destinations[client] + '#' + fragment;
+    if (client === 'setup-mobile') return { destination, opensApp: true, webFallback: destinations.desk + '#' + fragment };
+    return { destination, opensApp: client === 'mobile' };
   }
   const supported = new Set(['resetPassword', 'verifyEmail', 'recoverEmail', 'verifyAndChangeEmail', 'revertSecondFactorAddition']);
   const apiKey = action.searchParams.get('apiKey');
@@ -41,11 +46,24 @@ if (typeof document !== 'undefined') {
   const status = document.getElementById('link-status');
   if (result) {
     history.replaceState(null, '', location.pathname);
-    if (result.opensApp) {
+    const iPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (result.webFallback && !iPhone) {
+      location.replace(result.webFallback);
+    } else if (result.opensApp) {
       const open = document.getElementById('open-app');
       open.href = result.destination;
       open.hidden = false;
-      status.textContent = 'Open PoolBizz on the iPhone where you requested this link.';
+      status.textContent = result.webFallback ? 'Opening PoolBizz to finish verifying your owner access.' :
+        'Open PoolBizz on the iPhone where you requested this link.';
+      if (result.webFallback) {
+        const web = document.getElementById('open-web');
+        if (web) {
+          web.href = result.webFallback;
+          web.hidden = false;
+        }
+        location.href = result.destination;
+      }
     } else location.replace(result.destination);
   } else {
     status.textContent = 'This sign-in link is unavailable. Return to PoolBizz to request a new link.';
