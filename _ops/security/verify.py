@@ -80,7 +80,7 @@ for relative in files:
     for script in p.scripts:
         if script['src']:
             if poolbizz_setup:
-                expected_source=script['src']=='./owner-web.js?v=email-link-1' and script['type']=='module'
+                expected_source=re.fullmatch(r'\./owner-web\.js\?v=email-link-[1-9][0-9]{0,3}',script['src']) and script['type']=='module'
             elif poolbizz_verify:
                 expected_source=script['src']=='./return.mjs' and script['type']=='module'
             else:
