@@ -54,7 +54,7 @@ if (typeof document !== 'undefined') {
       const open = document.getElementById('open-app');
       open.href = result.destination;
       open.hidden = false;
-      status.textContent = result.webFallback ? 'Opening PoolBizz to finish verifying your owner access.' :
+      status.textContent = result.webFallback ? 'Tap Open PoolBizz to finish verification and go to your homepage.' :
         'Open PoolBizz on the iPhone where you requested this link.';
       if (result.webFallback) {
         const web = document.getElementById('open-web');

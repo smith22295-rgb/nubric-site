@@ -17,5 +17,7 @@ button:not(:disabled):hover { background: #edf4f7; }
 :focus-visible { outline: 3px solid #c7520b; outline-offset: 2px; }
 .primary, .primary:not(:disabled):hover { color: white; border-color: #12476e; background: #12476e; }
 .text-button { width: max-content; padding-inline: 0; border: 0; color: #16496d; }
+.open-app { display: grid; place-items: center; min-height: 3rem; padding: .55rem .85rem;
+  border-radius: .45rem; font-weight: 700; text-decoration: none; }
 #sign-in-status { margin-bottom: 0; color: #864700; }
 output { display: block; padding: .55rem; border: 1px solid #c2d5df; border-radius: .4rem; overflow-wrap: anywhere; }
