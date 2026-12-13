@@ -45,5 +45,7 @@
   spread.addEventListener("pointerleave",()=>{if(!spread.matches(":focus-within"))show();});
   spread.addEventListener("focusout",e=>{if(!spread.contains(e.relatedTarget))show();});
   desktop.addEventListener("change",()=>show());
-  window.addEventListener("pageshow",()=>show());
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) show();
+  });
 })();

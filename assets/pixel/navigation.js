@@ -13,5 +13,8 @@
   menu.addEventListener("focusout", event => {
     if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
   });
-  window.addEventListener("pageshow", () => { menu.open = false; });
+  // A visitor can already be using the menu when slow images finish loading.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) menu.open = false;
+  });
 })();
