@@ -1,0 +1,31 @@
+(() => {
+  "use strict";
+  const service = document.querySelector("#brief-service");
+  const notes = document.querySelector("#brief-notes");
+  const email = document.querySelector(".contact-block .email");
+  const projects = new Map([
+    ["yonder","Yonder Maps"], ["harmony","Harmony Home Services"],
+    ["performance","Performance Pool Care"], ["forge","File2Forge"],
+    ["engraving","A to Z Engraving"], ["axiom","Axiom Tags"],
+    ["foodplot","Food Plot Calculator"]
+  ]);
+  const query = new URLSearchParams(location.search);
+  const project = projects.get(query.get("example"));
+  if (project && !notes.value.trim()) {
+    notes.value = "I liked " + project + " in your portfolio. Can we discuss something similar for my business?\n\nMy idea:\n";
+  }
+  function updateEmail() {
+    const label = service.value === "unsure" ? "Free consultation" : service.selectedOptions[0].textContent;
+    const count = query.get("products");
+    const isShop = /^shop(?:10|25|50|100|custom)$/.test(service.value);
+    let extra = project || "";
+    if (service.value === query.get("service")) {
+      if (isShop && /^[1-9][0-9]{0,14}$/.test(count)) extra = count + (count === "1" ? " product" : " products");
+      if (service.value === "custom" && query.get("feature") === "Outdoor-living visualizer") extra = "Outdoor-living visualizer";
+    }
+    email.href = "mailto:info@nubric.dev?subject=" + encodeURIComponent([label,extra].filter(Boolean).join(" — "));
+  }
+  updateEmail();
+  service.addEventListener("change",updateEmail);
+  window.addEventListener("pageshow",updateEmail);
+})();

@@ -18,6 +18,7 @@ window.createStudioArchive = function (stage, entries, choose) {
   });
   let active = 0;
   let drag;
+  let dragFrame = 0;
   let suppressClick = 0;
   const count = cards.length;
   const wrap = index => ((index % count) + count) % count;
@@ -33,8 +34,9 @@ window.createStudioArchive = function (stage, entries, choose) {
       link.style.setProperty("--turn", (-Math.sign(d) * Math.min(distance * 58, 58)) + "deg");
       link.style.setProperty("--size", 1 - Math.min(distance * .13, .3));
       link.style.zIndex = String(100 - Math.round(distance * 20));
-      link.style.opacity = distance > 2.6 ? "0" : "1";
-      link.inert = distance > 2.6;
+      const fade = Math.max(0, Math.min(1, (distance - 1.9) / .9));
+      link.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
+      link.inert = distance >= 2.8;
     });
   }
   function show(entry, src, alt) {
@@ -93,12 +95,19 @@ window.createStudioArchive = function (stage, entries, choose) {
       stage.setPointerCapture(event.pointerId);
       stage.classList.add("dragging");
     }
-    if (drag.moved) paint(-dx / spacing());
+    if (!drag.moved) return;
+    drag.dx = dx;
+    if (!dragFrame) dragFrame = requestAnimationFrame(() => {
+      dragFrame = 0;
+      if (drag?.moved) paint(-drag.dx / spacing());
+    });
   });
   function release(event, cancel = false) {
     if (!drag || (event && drag.id !== event.pointerId)) return;
     const {id,x,moved} = drag;
     drag = null;
+    cancelAnimationFrame(dragFrame);
+    dragFrame = 0;
     stage.classList.remove("dragging");
     if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
     if (!moved) return;
@@ -113,6 +122,6 @@ window.createStudioArchive = function (stage, entries, choose) {
   stage.addEventListener("lostpointercapture", event => { if (event.target === stage) release(event, true); });
   stage.addEventListener("pointerleave", () => { if (drag && !drag.moved) drag = null; });
   window.addEventListener("blur", () => release(null, true));
-  new ResizeObserver(() => paint()).observe(stage);
+  new ResizeObserver(() => paint(drag?.moved ? -drag.dx / spacing() : 0)).observe(stage);
   return {show};
 };
