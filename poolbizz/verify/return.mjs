@@ -3,9 +3,9 @@ const firebaseAction = 'https://poolbizz-41cb6.firebaseapp.com/__/auth/action';
 const destinations = {
   setup: 'https://nubric.dev/poolbizz/setup/',
   desk: 'https://poolbizz.nubric.dev/',
-  mobile: 'dev.nubric.poolbizz://owner-email-link',
+  mobile: 'https://poolbizz.nubric.dev/open/owner-email-link',
   'setup-desk': 'https://poolbizz.nubric.dev/',
-  'setup-mobile': 'dev.nubric.poolbizz://owner-email-link',
+  'setup-mobile': 'https://poolbizz.nubric.dev/open/owner-email-link',
 };
 
 export function returnDestination(href) {
@@ -26,7 +26,9 @@ export function returnDestination(href) {
       Object.hasOwn(destinations, client) && /^[a-f0-9]{64}$/.test(request ?? '')) {
     const fragment = new URLSearchParams({ ownerLink: request, proof });
     if (client === 'setup-desk' || client === 'setup-mobile') fragment.set('setup', '1');
-    const destination = destinations[client] + '#' + fragment;
+    const appClient=client==='mobile'||client==='setup-mobile';
+    const base=appClient && target.searchParams.get('ios')!=='1' ? 'dev.nubric.poolbizz://owner-email-link' : destinations[client];
+    const destination = base + '#' + fragment;
     if (client === 'setup-mobile') return { destination, opensApp: true, webFallback: destinations.desk + '#' + fragment };
     return { destination, opensApp: client === 'mobile' };
   }
@@ -67,7 +69,9 @@ if (typeof document !== 'undefined') {
           web.href = result.webFallback;
           web.hidden = false;
         }
-        location.href = result.destination;
+        // Keep the installed app's one-tap flow. iOS opens the associated
+        // HTTPS domain on an explicit tap for the new build.
+        if (result.destination.startsWith('dev.nubric.poolbizz://')) location.href=result.destination;
       }
     } else location.replace(result.destination);
   } else {
