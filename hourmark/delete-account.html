@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; script-src &#x27;self&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; media-src &#x27;none&#x27;; manifest-src &#x27;none&#x27;; form-action &#x27;none&#x27;; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Delete Your Account — Hour Mark by Nubric</title><meta name="description" content="Find out how to delete your Hour Mark account and request help from Nubric support.">
+  <title>Delete your HourMark account — HourMark by Nubric</title><meta name="description" content="How to remove local data or delete a signed-in HourMark account and request help with older feedback.">
   <link rel="canonical" href="https://nubric.dev/hourmark/delete-account" />
   <link rel="icon" type="image/png" href="/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +16,9 @@
       --surface: #161618;
       --border: rgba(255,255,255,0.08);
       --text: #f0f0ee;
-      --muted: #888884;
-      --hint: #444440;
-      --orange: #e85d00;
+      --muted: #c2c2bd;
+      --hint: #acaca7;
+      --orange: #ff955e;
     }
 
     html { scroll-behavior: smooth; }
@@ -120,11 +120,11 @@
       margin-bottom: 1rem;
     }
 
-    .prose ul, .prose ol {
+    .prose ul {
       margin: 0.5rem 0 1rem 1.5rem;
     }
 
-    .prose ul li, .prose ol li {
+    .prose ul li {
       font-size: 15px;
       line-height: 1.75;
       color: var(--muted);
@@ -195,6 +195,23 @@
       .page { padding: 3rem 1.5rem 5rem; }
       footer { flex-direction: column; align-items: flex-start; }
     }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { text-decoration: underline; text-underline-offset: 0.18em; }
+    .prose a:hover, .prose a:focus-visible { color: var(--text); }
+    .prose h2 { font-size: 20px; letter-spacing: -.025em; scroll-margin-top: 6rem; }
+    .prose p, .prose ul li { font-size: 16px; line-height: 1.62; overflow-wrap: anywhere; }
+    .page { padding-top: clamp(2.3rem, 6vw, 4rem); }
+    .page-label { color: var(--orange); }
+    .updated { color: var(--hint); margin-bottom: 2rem; }
+    .highlight-box { line-height: 1.6; }
+    .footer-right a, .back-link { padding-block: .55rem; }
+    @media (max-width: 460px) {
+      nav, footer { padding: .85rem 1.2rem; }
+      .page { padding-inline: 1.2rem; }
+      .footer-right { gap: .85rem; }
+      .footer-dot { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -204,71 +221,33 @@
       <div class="logo-mark"><img src="/logo-icon.png" alt="Nubric" style="width:100%;height:100%;object-fit:cover;"></div>
       <span class="logo-name">Nubric</span>
     </a>
-    <a class="back-link" href="/">&larr; Back to nubric.dev</a>
+    <a class="back-link" href="/hourmark/support">HourMark support</a>
   </nav>
 
-  <div class="page">
+  <main class="page">
     <p class="page-label">HourMark</p>
-    <h1>Delete Your Account</h1>
-    <p class="updated">Effective: April 19, 2026 &nbsp;&middot;&nbsp; Last updated: April 19, 2026</p>
-
-    <div class="highlight-box">
-      <p>HourMark is developed by Nubric LLC. You can delete your account and all associated data at any time — directly in the app, or by emailing us if you no longer have access.</p>
-    </div>
+    <h1>Delete your HourMark account</h1>
+    <p class="updated">Updated December 16, 2026</p>
 
     <div class="prose">
+      <p>Choose the instructions for the workspace you want to remove. Save a copy of anything you need before deleting it. <strong>Deletion is permanent.</strong> <a href="https://apps.apple.com/account/subscriptions">Cancel Pro separately through Apple</a> if you want to stop renewal.</p>
 
-      <h2>1. Delete in the App (Recommended)</h2>
-      <ol>
-        <li>Open <strong>HourMark</strong> on your phone</li>
-        <li>Tap the menu icon in the top-left of the Dashboard</li>
-        <li>Select <strong>Settings &amp; Business Info</strong></li>
-        <li>Scroll to the bottom of the screen</li>
-        <li>Tap <strong>Delete Account</strong> and confirm</li>
-      </ol>
-      <p>Deletion happens immediately. You will be signed out and all your data will be permanently removed.</p>
+      <h2>Delete a signed-in account</h2>
+      <p>Open HourMark on your iPhone and go to Settings. In 2.0, choose More → Settings or use the Settings shortcut on the unfolded sidebar. Scroll down to <strong>Delete Account</strong>, read the confirmation and sign in again with the same account. Stay connected while deletion finishes.</p>
+      <p>HourMark removes the account’s synced contractors, work, payments, jobs and business settings, deletes the HourMark sign-in account and clears its local cache and saved tax IDs on this iPhone. In 2.0, deletion also removes feedback submitted from that version while signed in. Your Apple or Google account remains active. If you see an error, follow the in-app instructions. A connection failure can leave deletion incomplete.</p>
+      <p>If HourMark still appears under <a href="https://support.apple.com/en-us/102571">Sign in with Apple</a>, you can stop using Apple sign-in for HourMark there. Disconnecting Apple sign-in alone does not delete your HourMark account.</p>
 
-      <h2>2. What Gets Deleted</h2>
-      <ul>
-        <li>Your Firebase authentication account (Google or Apple sign-in link)</li>
-        <li>All contractors, entries, payments, and jobs</li>
-        <li>Your business information (name, address)</li>
-        <li>All settings and preferences</li>
-        <li>Taxpayer Identification Numbers (TINs) stored locally in iOS Keychain / Android Keystore</li>
-        <li>All locally cached data on the device</li>
-      </ul>
+      <h2>Remove local records</h2>
+      <p>If you chose Continue without an account, open the local workspace on the original iPhone. In Settings, choose <strong>Delete All Local Data</strong> and confirm. This clears the local workspace on that iPhone. It does not remove a separate cloud account. Use this control before uninstalling if you want to clear saved tax IDs.</p>
 
-      <h2>3. What Is Retained</h2>
-      <p>Nothing. Deletion is immediate and permanent. We do not retain backups or shadow copies of your account data after deletion.</p>
-      <p>Anonymous, aggregated analytics (which screens were viewed, which features were used) may have already been recorded, but this data contains no personal information and cannot be traced back to you or your account after deletion.</p>
+      <h2>What may remain</h2>
+      <p>Delete any exported files and backup copies separately wherever you stored them. Apple and RevenueCat process purchase and entitlement records separately. Support emails and feedback sent through older versions can remain outside your workspace. <a href="mailto:info@nubric.dev?subject=HourMark%20data%20removal">Ask us to remove those records</a> or to help with data on another device. We may need to retain records required by law.</p>
 
-      <h2>4. Local-Only Users</h2>
-      <p>If you use HourMark in local-only mode (without signing in), there is no account to delete on our servers. To remove your data, tap <strong>Settings &amp; Business Info &rarr; Delete All Local Data</strong>, or simply uninstall the app.</p>
-
-      <h2>5. Can't Access the App?</h2>
-      <p>If you no longer have the app installed or cannot sign in, email us and we will delete your account on your behalf:</p>
-      <ul>
-        <li>Email: <a href="mailto:info@nubric.dev?subject=Account%20Deletion%20Request">info@nubric.dev</a></li>
-        <li>Subject line: <strong>Account Deletion Request</strong></li>
-        <li>Please include the email address associated with your HourMark account</li>
-      </ul>
-      <p>We will process the request within <strong>30 days</strong> and confirm by replying to your email once deletion is complete.</p>
-
-      <h2>6. Related Policies</h2>
-      <ul>
-        <li><a href="/hourmark/privacy">Privacy Policy</a></li>
-        <li><a href="/hourmark/terms">Terms of Service</a></li>
-      </ul>
-
-      <h2>7. Contact</h2>
-      <ul>
-        <li>Email: <a href="mailto:info@nubric.dev">info@nubric.dev</a></li>
-        <li>Website: <a href="https://nubric.dev">nubric.dev</a></li>
-        <li>Nubric LLC, Florida, United States</li>
-      </ul>
-
+      <h2>Can’t open the app or sign in?</h2>
+      <p>Email <a href="mailto:info@nubric.dev?subject=HourMark%20account%20deletion%20request">info@nubric.dev</a> with the email associated with your HourMark account and the request you want us to handle. We may need to verify ownership. Do not send passwords, verification codes, tax IDs, recovery codes or a backup file.</p>
+      <p>We will process account deletion requests within 30 days and reply when complete. We cannot remotely erase records stored only on your iPhone.</p>
     </div>
-  </div>
+  </main>
 
   <footer>
     <div class="footer-left">
@@ -276,6 +255,8 @@
       <span class="footer-text">Nubric LLC &nbsp;&middot;&nbsp; Florida, United States</span>
     </div>
     <div class="footer-right">
+      <a href="/hourmark/support">Support</a>
+      <a href="/hourmark/delete-account">Delete account</a>
       <a href="/hourmark/privacy">Privacy Policy</a>
       <span class="footer-dot">&middot;</span>
       <a href="/hourmark/terms">Terms of Service</a>

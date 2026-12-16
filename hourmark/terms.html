@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; script-src &#x27;self&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; media-src &#x27;none&#x27;; manifest-src &#x27;none&#x27;; form-action &#x27;none&#x27;; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service — Hour Mark by Nubric</title><meta name="description" content="Read the terms of service for Hour Mark, an iOS app developed and published by Nubric.">
+  <title>Terms of Service — HourMark by Nubric</title><meta name="description" content="Read the terms of service for HourMark, an iOS app developed and published by Nubric.">
   <link rel="canonical" href="https://nubric.dev/hourmark/terms" />
   <link rel="icon" type="image/png" href="/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +16,9 @@
       --surface: #161618;
       --border: rgba(255,255,255,0.08);
       --text: #f0f0ee;
-      --muted: #888884;
-      --hint: #444440;
-      --orange: #e85d00;
+      --muted: #c2c2bd;
+      --hint: #acaca7;
+      --orange: #ff955e;
     }
 
     html { scroll-behavior: smooth; }
@@ -195,6 +195,23 @@
       .page { padding: 3rem 1.5rem 5rem; }
       footer { flex-direction: column; align-items: flex-start; }
     }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { text-decoration: underline; text-underline-offset: 0.18em; }
+    .prose a:hover, .prose a:focus-visible { color: var(--text); }
+    .prose h2 { font-size: 20px; letter-spacing: -.025em; scroll-margin-top: 6rem; }
+    .prose p, .prose ul li { font-size: 16px; line-height: 1.62; overflow-wrap: anywhere; }
+    .page { padding-top: clamp(2.3rem, 6vw, 4rem); }
+    .page-label { color: var(--orange); }
+    .updated { color: var(--hint); margin-bottom: 2rem; }
+    .highlight-box { line-height: 1.6; }
+    .footer-right a, .back-link { padding-block: .55rem; }
+    @media (max-width: 460px) {
+      nav, footer { padding: .85rem 1.2rem; }
+      .page { padding-inline: 1.2rem; }
+      .footer-right { gap: .85rem; }
+      .footer-dot { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -204,13 +221,13 @@
       <div class="logo-mark"><img src="/logo-icon.png" alt="Nubric" style="width:100%;height:100%;object-fit:cover;"></div>
       <span class="logo-name">Nubric</span>
     </a>
-    <a class="back-link" href="/">&larr; Back to nubric.dev</a>
+    <a class="back-link" href="/hourmark/support">HourMark support</a>
   </nav>
 
-  <div class="page">
+  <main class="page">
     <p class="page-label">HourMark</p>
     <h1>Terms of Service</h1>
-    <p class="updated">Effective: April 9, 2026 &nbsp;&middot;&nbsp; Last updated: November 11, 2026</p>
+    <p class="updated">Effective April 9, 2026 &nbsp;·&nbsp; Updated December 16, 2026</p>
 
     <div class="highlight-box">
       <p>By downloading, installing, or using HourMark, you agree to these Terms. If you do not agree, do not use the App.</p>
@@ -221,7 +238,7 @@
       <p><em>These Terms of Service also serve as the End User License Agreement (EULA) governing your use of HourMark.</em></p>
 
       <h2>1. Description of Service and License Grant</h2>
-      <p>HourMark is a pay tracking tool for 1099 independent contractors. It helps you log work hours, track payments, and generate worksheets for tax preparation. HourMark is <strong>not</strong> tax software and does <strong>not</strong> file tax forms on your behalf.</p>
+      <p>HourMark helps you record contractor hours, rates and payments you make elsewhere. It produces worksheets for review. It does not transfer funds, run payroll or file tax forms.</p>
       <p>Subject to your compliance with these Terms, Nubric LLC grants you a limited, non-exclusive, non-transferable, revocable license to download, install, and use HourMark on any Apple-branded products that you own or control, and as permitted by the Usage Rules set forth in the Apple Media Services Terms and Conditions. This license does not allow you to use HourMark on any device that you do not own or control, and you may not distribute or make HourMark available over a network where it could be used by multiple devices at the same time.</p>
       <p>You may not copy (except as expressly permitted by this license), decompile, reverse-engineer, disassemble, attempt to derive the source code of, modify, or create derivative works of HourMark, any updates, or any part thereof. Any attempt to do so is a violation of the rights of Nubric LLC and its licensors.</p>
 
@@ -229,24 +246,26 @@
       <ul>
         <li>You are responsible for the accuracy of data you enter into the App</li>
         <li>You are responsible for maintaining the security of your account credentials</li>
-        <li>You may use the App without an account in local mode. Contractor and work records remain on your iPhone unless you export or share them. Subscription services still process the technical and purchase information described in our Privacy Policy.</li>
+        <li>You may use HourMark without an account. Local work records remain on your iPhone unless you export or share them. Signing in with Apple or Google opens a separate workspace that syncs through Firebase. Stored tax ID fields are excluded from sync.</li>
+        <li>In 1.1.1, JSON exports can include unmasked tax IDs. Protect these files. Version 1.1.1 has no import feature.</li>
+        <li>In 2.0, standard JSON and CSV exports omit stored tax ID fields. An encrypted backup can include them. Store the file and recovery code separately. We cannot retrieve a lost code. In local mode, review the preview before adding missing records from a compatible file. Existing records are preserved.</li>
       </ul>
 
       <h2>3. Analytics and Feedback</h2>
       <ul>
-        <li>The current iOS app does not send screen or feature events through Firebase Analytics. Subscription services and their identifiers are described in our <a href="/hourmark/privacy">Privacy Policy</a>.</li>
+        <li>HourMark does not send screen or feature events through Firebase Analytics on iOS. In 2.0 you can choose to share your active month with RevenueCat in local mode. This setting is off by default. If you enable widget totals, anyone who sees your Home Screen may see the figures. Subscription services and their identifiers are described in our <a href="/hourmark/privacy">Privacy Policy</a>.</li>
         <li>Feedback submitted through the App may be used to improve the App</li>
         <li>Feedback submitted through the signed-in app includes your app user ID. In local mode, you can choose to send feedback through your mail app using your own sender address.</li>
       </ul>
 
       <h2>4. Subscriptions (HourMark Pro)</h2>
-      <p>HourMark offers an optional paid subscription ("HourMark Pro") that unlocks unlimited active contractors, CSV exports, and 1099 worksheet printing. The free tier remains available without a subscription for 2 active contractors and includes a full JSON data export. That JSON export contains unmasked tax IDs and should be stored securely.</p>
+      <p>Track up to two active contractors for free. HourMark Pro adds unlimited active contractors, CSV exports and printable 1099-NEC worksheets. Subscriptions work without an HourMark sign-in. Open the Pro section in Settings and select Restore purchases to check an existing subscription.</p>
 
       <p><strong>Billing and Pricing</strong></p>
       <ul>
-        <li>HourMark Pro is available as a monthly ($3.99/month) or annual ($29.99/year) auto-renewing subscription. Prices may vary by region and are shown in your local currency at purchase.</li>
+        <li>HourMark Pro is available as a monthly or annual auto-renewing subscription. Your App Store price, billing period and any eligible offer are shown before purchase. Prices can vary by region.</li>
         <li>Payment will be charged to your Apple App Store account at the confirmation of purchase.</li>
-        <li>Subscriptions automatically renew for the same period and price unless auto-renew is turned off at least 24 hours before the end of the current period.</li>
+        <li>Subscriptions automatically renew for the same period unless auto-renew is turned off at least 24 hours before the end of the current period.</li>
         <li>Your account will be charged for renewal within 24 hours prior to the end of the current period.</li>
       </ul>
 
@@ -254,12 +273,12 @@
       <ul>
         <li>You can manage, cancel, or turn off auto-renew at any time in your Apple ID account settings: <em>Settings &rarr; [Your Name] &rarr; Subscriptions</em>.</li>
         <li>Cancellation takes effect at the end of the current billing period; you retain Pro access through that date.</li>
-        <li>Deleting the App does not automatically cancel your subscription.</li>
+        <li>Deleting the app, local data or your HourMark account does not cancel your subscription. <a href="https://apps.apple.com/account/subscriptions">Manage subscriptions with Apple</a>.</li>
       </ul>
 
       <p><strong>Refunds</strong></p>
       <ul>
-        <li>All subscription payments are processed by Apple. Refund requests must be submitted to Apple at <a href="https://reportaproblem.apple.com" target="_blank">reportaproblem.apple.com</a>.</li>
+        <li>All subscription payments are processed by Apple. Refund requests must be submitted to Apple at <a href="https://reportaproblem.apple.com" rel="noopener noreferrer" target="_blank">reportaproblem.apple.com</a>.</li>
         <li>Nubric LLC does not process refunds directly and cannot reverse App Store charges.</li>
       </ul>
 
@@ -274,10 +293,10 @@
         <li>We may change subscription pricing or Pro features with notice. Price changes apply to subsequent renewal periods; you can cancel before renewal if you do not accept the new price.</li>
       </ul>
 
-      <p>Your use of HourMark Pro is also governed by Apple's Standard EULA for App Store apps, available at <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>
+      <p>Your use of HourMark Pro is also governed by Apple's Standard EULA for App Store apps, available at <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer" target="_blank">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>
 
       <h2>5. Tax Disclaimer</h2>
-      <p>Reports group recorded payments by work date. Payment dates are not tracked, so the worksheets do not establish payment-year totals or determine whether a tax form is required. Reconcile actual payment dates and applicable reporting exceptions before filing.</p>
+      <p>Version 1.1.1 groups payments by work date. Version 2.0 separates work dates from payment dates in contractor reports. Older records may have no payment date. Verify payment amounts, dates and applicable exceptions against your own records before making filing decisions. A worksheet does not determine whether a tax form is required.</p>
       <p>HourMark is a record-keeping tool only. It is <strong>not</strong> a substitute for professional tax advice, accounting services, or official IRS forms. The 1099-NEC worksheets generated by HourMark are for your reference only and are <strong>not</strong> official tax documents. You are solely responsible for your tax filings and compliance. We recommend consulting a qualified tax professional.</p>
 
       <h2>6. Intellectual Property</h2>
@@ -296,7 +315,7 @@
       </ul>
 
       <h2>9. Termination</h2>
-      <p>You may stop using the App at any time. You may delete your account and all data from Settings. We reserve the right to suspend or terminate accounts that violate these Terms.</p>
+      <p>You may stop using the App at any time. Use Settings to delete your signed-in account or to clear a local workspace. See <a href="/hourmark/delete-account">what deletion covers</a>. We reserve the right to suspend or terminate accounts that violate these Terms.</p>
 
       <h2>10. Changes to Terms</h2>
       <p>We may update these Terms from time to time. Changes will be reflected by the "Last Updated" date. Continued use of the App after changes constitutes acceptance.</p>
@@ -313,7 +332,7 @@
       </ul>
 
     </div>
-  </div>
+  </main>
 
   <footer>
     <div class="footer-left">
@@ -321,6 +340,8 @@
       <span class="footer-text">Nubric LLC &nbsp;&middot;&nbsp; Florida, United States</span>
     </div>
     <div class="footer-right">
+      <a href="/hourmark/support">Support</a>
+      <a href="/hourmark/delete-account">Delete account</a>
       <a href="/hourmark/privacy">Privacy Policy</a>
       <span class="footer-dot">&middot;</span>
       <a href="/hourmark/terms">Terms of Service</a>

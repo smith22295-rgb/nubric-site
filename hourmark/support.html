@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; object-src &#x27;none&#x27;; script-src &#x27;self&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src &#x27;self&#x27; https://fonts.gstatic.com; img-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; media-src &#x27;none&#x27;; manifest-src &#x27;none&#x27;; form-action &#x27;none&#x27;; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HourMark Support — HourMark by Nubric</title><meta name="description" content="Get help with HourMark on iPhone, including restoring Pro, locating records, backups and subscriptions. Contact Nubric support.">
+  <link rel="canonical" href="https://nubric.dev/hourmark/support" />
+  <link rel="icon" type="image/png" href="/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0f;
+      --surface: #161618;
+      --border: rgba(255,255,255,0.08);
+      --text: #f0f0ee;
+      --muted: #c2c2bd;
+      --hint: #acaca7;
+      --orange: #ff955e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(14,14,15,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .logo-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+
+    .page-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+
+    .updated {
+      font-size: 13px;
+      color: var(--hint);
+      margin-bottom: 3rem;
+    }
+
+    .prose h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .prose p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .prose ul {
+      margin: 0.5rem 0 1rem 1.5rem;
+    }
+
+    .prose ul li {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .prose a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+    .prose a:hover { text-decoration: underline; }
+
+    .highlight-box {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+    }
+    .highlight-box p {
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .footer-text { font-size: 13px; color: var(--hint); }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .footer-right a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-right a:hover { color: var(--text); }
+    .footer-dot { color: var(--hint); }
+
+    @media (max-width: 600px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .page { padding: 3rem 1.5rem 5rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { text-decoration: underline; text-underline-offset: 0.18em; }
+    .prose a:hover, .prose a:focus-visible { color: var(--text); }
+    .prose h2 { font-size: 20px; letter-spacing: -.025em; scroll-margin-top: 6rem; }
+    .prose p, .prose ul li { font-size: 16px; line-height: 1.62; overflow-wrap: anywhere; }
+    .page { padding-top: clamp(2.3rem, 6vw, 4rem); }
+    .page-label { color: var(--orange); }
+    .updated { color: var(--hint); margin-bottom: 2rem; }
+    .highlight-box { line-height: 1.6; }
+    .footer-right a, .back-link { padding-block: .55rem; }
+    @media (max-width: 460px) {
+      nav, footer { padding: .85rem 1.2rem; }
+      .page { padding-inline: 1.2rem; }
+      .footer-right { gap: .85rem; }
+      .footer-dot { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="/">
+      <div class="logo-mark"><img src="/logo-icon.png" alt="Nubric" style="width:100%;height:100%;object-fit:cover;"></div>
+      <span class="logo-name">Nubric</span>
+    </a>
+    <a class="back-link" href="mailto:info@nubric.dev?subject=HourMark%20support">Email support</a>
+  </nav>
+
+  <main class="page">
+    <p class="page-label">Nubric · iPhone</p>
+    <h1>HourMark Support</h1>
+    <p class="updated">Updated December 16, 2026</p>
+
+    <div class="prose">
+      <p>Need help with a purchase or missing records? Email <a href="mailto:info@nubric.dev?subject=HourMark%20support">info@nubric.dev</a>. Include your iPhone model, iOS version, HourMark version and what happened. Leave out tax IDs, contractor details, passwords, verification codes and backup recovery codes.</p>
+
+      <h2 id="records">I can’t find my records</h2>
+      <p><strong>Keep HourMark installed on the original iPhone.</strong> Avoid deleting data or signing out while you check. Local records and signed-in records are separate. Signing in does not upload earlier local work. If you started without an account, reopen that workspace on the original iPhone. For synced work, use the same sign-in method and account as before.</p>
+      <p>Tax ID fields stay on the device. Signing out of a cloud account clears that workspace’s saved tax IDs on this iPhone. Back up your records first. If you’re unsure which workspace you used, email us before switching.</p>
+
+      <h2 id="purchases">I paid for Pro but it looks locked</h2>
+      <p>On your iPhone, open Settings, tap your name, then Subscriptions. If HourMark is active, there’s no need to purchase it again. Check your internet connection and use the Apple Account that made the purchase. In HourMark, open Settings and tap <strong>Restore purchases</strong> in the Pro section. In 2.0 you can also open More → HourMark Pro.</p>
+      <p>Restoring a purchase checks Pro access. It does not restore work records. If access is still missing, <a href="mailto:info@nubric.dev?subject=HourMark%20Pro%20access">contact us about Pro</a>.</p>
+
+      <h2 id="billing">How do I cancel or request a refund?</h2>
+      <p>Open <a href="https://apps.apple.com/account/subscriptions">Apple Subscriptions</a> and choose HourMark. Apple handles billing and <a href="https://reportaproblem.apple.com/">refund requests</a>. Deleting the app, a workspace or an account does not cancel a subscription.</p>
+
+      <h2 id="backup">How do I keep a copy?</h2>
+      <p><strong>Version 1.1.1</strong> offers a JSON export in Settings. It can include full tax IDs and is not encrypted by HourMark. Treat it as confidential. This version cannot import files.</p>
+      <p><strong>Version 2.0</strong> adds More → Backups → Create encrypted backup. Store the recovery code separately. Nubric cannot recover a lost code. In local mode, Restore from Files previews compatible records before you add them. Existing records are not overwritten. A standard 2.0 JSON or CSV export omits saved tax ID fields.</p>
+
+      <h2 id="privacy">How do I remove my information?</h2>
+      <p>Follow the <a href="/hourmark/delete-account">steps for local data and account deletion</a>. For a privacy request or help with older feedback, <a href="mailto:info@nubric.dev?subject=HourMark%20privacy%20request">email Nubric</a>. Please don’t attach your backup or your payroll records.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <div class="footer-logo-mark"><img src="/logo-icon.png" alt="Nubric" style="width:100%;height:100%;object-fit:cover;"></div>
+      <span class="footer-text">Nubric LLC &nbsp;&middot;&nbsp; Florida, United States</span>
+    </div>
+    <div class="footer-right">
+      <a href="/hourmark/support">Support</a>
+      <a href="/hourmark/delete-account">Delete account</a>
+      <a href="/hourmark/privacy">Privacy Policy</a>
+      <span class="footer-dot">&middot;</span>
+      <a href="/hourmark/terms">Terms of Service</a>
+      <span class="footer-dot">&middot;</span>
+      <a href="mailto:info@nubric.dev">info@nubric.dev</a>
+    </div>
+  </footer>
+
+</body>
+</html>
