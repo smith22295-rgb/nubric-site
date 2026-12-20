@@ -98,7 +98,6 @@
     }
     const spec = count+" "+finish+" tumbler"+(count===1?"":"s")+" · "+motif+(name?" · “"+name+"”":" · No text");
     find(".cup-art").setAttribute("aria-label",spec);
-    find("#cup-spec").textContent = spec;
     find("#cup-total").textContent = dollars(count*price);
     find("#unit-price").textContent = "Sample pricing · "+dollars(price)+" each";
   }
@@ -115,7 +114,6 @@
     area.setAttribute("aria-valuetext",feet);
     find("#area-value").textContent = feet;
     find("#wash-items").textContent = items;
-    find("#wash-spec").textContent = items+" · "+price+" estimate";
     find("#wash-price").textContent = price;
     find("#wash-total").textContent = price;
   }
@@ -123,7 +121,7 @@
 
 
   // The full-page examples and this picker share the same prices and intake paths.
-  const {calculateEstimate,advanceIntake,intakeSummary,startIntake,dollars:formatCents} = window.NubricPropertyTools;
+  const {calculateEstimate,advanceIntake,startIntake,dollars:formatCents} = window.NubricPropertyTools;
   const rental = find("#rental");
   function row(label, value) {
     const block = document.createElement("div");
@@ -145,7 +143,6 @@
     find("#rental-total").textContent = total;
     const count = visits + (visits===1?" visit":" visits");
     find("#bill-foot").textContent = count+" this month · "+total;
-    find("#rental-list").textContent = [...items.map(item=>item.label), count, total].join(" · ");
   }
   rental.addEventListener("input",updateBill);
   updateBill();
@@ -158,8 +155,6 @@
     const entries = Object.entries(current.details);
     find("#watch-details").replaceChildren(...(entries.length ? entries : [["Service","Choose an option"]]).map(pair=>row(...pair)));
     find("#watch-question").textContent = current.reply;
-    find("#watch-summary").textContent = current.complete ? intakeSummary(current)
-      : entries.length ? entries.map(([,value])=>value).join(" · ") : "A short request with the property, service and schedule.";
     options.replaceChildren();
     for (const choice of current.choices) {
       if (choice.id === "restart" || choice.id === "review") continue;
@@ -170,7 +165,7 @@
       options.append(button);
     }
     previous.hidden = historySteps.length < 2;
-    if (focus) (options.firstElementChild || find("#watch-summary")).focus();
+    if (focus) (options.firstElementChild || find("#watch-question")).focus();
   }
   options.addEventListener("click",event => {
     const choice = event.target.closest("button")?.dataset.answer;
@@ -217,11 +212,10 @@
       replies.append(button);
     }
   }
-  function report(next) {
+  function report() {
     find("#chat-job").textContent = lead.service || "Awaiting question";
     find("#chat-area").textContent = lead.area || "Unknown";
     find("#chat-pool").textContent = lead.type || "Unknown";
-    find("#chat-next").textContent = next;
   }
   function restart() {
     lead = {};
@@ -229,7 +223,7 @@
     log.replaceChildren();
     say("Hi! Our crew is off for the evening. I can help with cleaning, repairs or a quote. What’s happening with your pool?");
     suggest(topics);
-    report("Try a weekly service inquiry or ask about a repair.");
+    report();
   }
   function answer(text) {
     text = text.trim();
@@ -252,12 +246,12 @@
     if (!help && /hours|open|available|when can/.test(message) && !service) {
       say("The crew confirms appointments during business hours. I can take the details now. What kind of service do you need?");
       suggest(topics.slice(0,3));
-      report("Confirm availability before scheduling.");
+      report();
       return;
     }
     if (help || !(service || type || city || outside || pricing || coverage)) {
       say("That’s one for the team. I’d pass your question and the details we have to a person.");
-      report("Personal follow-up requested. Review the conversation before replying.");
+      report();
       suggest(topics);
       return;
     }
@@ -268,25 +262,23 @@
       : service === "Equipment repair" ? "A technician can review the equipment issue with you. " : "";
     if (lead.area === "Check coverage") {
       say("That’s outside our usual route. A person will need to confirm coverage first.");
-      report("Check the location with the customer before offering a visit.");
+      report();
       suggest(["Venice","Nokomis","Osprey","Talk to a person"]);
     } else if (!lead.service) {
       say(intro+"Which service are you looking for?");
       suggest(topics.slice(0,3));
-      report("Confirm the service before estimating.");
+      report();
     } else if (!lead.area) {
       say(intro+"Where is the pool?");
       suggest(["Venice","Nokomis","Osprey","Elsewhere"]);
-      report("Check the service area for "+lead.service.toLowerCase()+".");
+      report();
     } else if (!lead.type) {
       say(intro+"Is it a saltwater or chlorine pool?");
       suggest(["Saltwater","Chlorine","Not sure"]);
-      report("Confirm the pool type with the customer.");
+      report();
     } else {
       say(intro+"I have the basics for "+lead.service.toLowerCase()+" in "+lead.area+". In a live chat I’d ask how the team can reach you. This preview stops here.");
-      const next = lead.service === "Equipment repair" ? "Ask for an equipment photo and schedule a technician review." :
-        lead.service === "Green pool cleanup" ? "Ask for a pool photo and arrange an assessment." : "Confirm the pool size and prepare a weekly service quote.";
-      report(next);
+      report();
       suggest(["Talk to a person"]);
     }
   }
@@ -331,7 +323,6 @@
     const fee = dollars(length*95+(name ? 100 : 0));
     const spec = length+" ft · "+color+" wrap, both sides · "+(name?"“"+ink.textContent+"” in "+choice("typeface")+" lettering":"No lettering");
     write("boat-cost",fee);
-    write("boat-spec",spec+" · "+fee);
     find(".boat-art").setAttribute("aria-label",spec);
   }
   // These sample departures are generated locally and never reserve a boat.
@@ -376,7 +367,6 @@
     write("trip-slot",slot+" · "+trip.hours+" hrs");
     write("trip-total",dollars(total));
     write("trip-detail",dollars(deposit)+" deposit · "+dollars(total-deposit)+" due at the dock. Includes bait and tackle.");
-    write("fishing-spec",trip.name+" · "+slot+" · "+count+(count===1?" guest":" guests")+" · "+dollars(total)+" including a "+dollars(deposit)+" deposit.");
   }
   const compare=find(".compare-photo");
   function interior(event) {
@@ -390,7 +380,7 @@
       tint(asset, original || cabinet==="navy" ? "" : cabinet);
       art.querySelector(".floor-grid").toggleAttribute("hidden", original || floor==="stone");
     }
-    write("remodel-spec",(room==="bath"?"Bathroom":"Kitchen")+" · "+field("cab-work").selectedOptions[0].textContent+" · "+cabinet+" finish · "+(floor==="stone"?"limestone":"checkerboard")+" floor.");
+    find("."+room+"-art").setAttribute("aria-label",(room==="bath"?"Bathroom":"Kitchen")+" · "+field("cab-work").selectedOptions[0].textContent+" · "+cabinet+" finish · "+(floor==="stone"?"limestone":"checkerboard")+" floor.");
   }
   compare.addEventListener("click",interior);
   find(".order-tile").addEventListener("click",()=>{
@@ -430,10 +420,9 @@
     const label=t.w+" × "+t.h+" in", style=offset?"Staggered":"Straight lay";
     write("tile-format",label);
     write("tile-pattern",style);
-    write("tile-cost",boxes+" boxes");
+    write("tile-cost",boxes+" boxes · "+dollars(boxes*t.rate));
     write("tile-qty",coverage+" sq ft per box · "+waste+"% extra for cuts · "+dollars(t.rate)+" per box");
     const spec=width+" × "+depth+" ft · "+label+" · "+style+" · "+boxes+" boxes ("+boxes*coverage+" sq ft) · "+dollars(boxes*t.rate)+" in tile.";
-    write("tile-spec",spec);
     find(".tile-plan").setAttribute("aria-label",spec);
   }
   function illuminate() {
@@ -446,7 +435,6 @@
     const amount=1300+(trees?540:0)+(path?260:0);
     write("light-cost",dollars(amount));
     const spec="2 "+(hue==="lagoon"?"blue":hue)+" pool lights at "+level+"%"+(trees?" · 3 palm uplights":"")+(path?" · 2 path lights":"");
-    write("lighting-spec",spec+" · "+dollars(amount)+" installed.");
     find(".lighting-art").setAttribute("aria-label",spec);
   }
   function damage() {
@@ -459,7 +447,7 @@
     write("damage-area",size+" sq ft");
     write("damage-label",spread==="Yes"?"Priority callback":"Callback request");
     write("damage-details",rooms?"Check the "+rooms+".":"Select at least one room on the plan.");
-    write("restoration-spec",issue+". "+(rooms?"Rooms to inspect include the "+rooms+" ("+size+" sq ft of floor space).":"Room list pending."));
+    find(".rooms").setAttribute("aria-label","Select affected rooms. "+issue+".");
   }
   for (const btn of lab.querySelectorAll(".rooms button")) btn.addEventListener("click",()=>{
     btn.setAttribute("aria-pressed",btn.getAttribute("aria-pressed")!=="true");
@@ -471,7 +459,7 @@
     if (art.nextElementSibling?.classList.contains("photo-status")) return;
     const status=document.createElement("p");
     status.className="photo-status";
-    status.textContent="Photo unavailable. You can still try the options and review your selections below.";
+    status.textContent="Photo unavailable. You can still try the options below.";
     art.classList.add("photo-unavailable");
     art.after(status);
   }

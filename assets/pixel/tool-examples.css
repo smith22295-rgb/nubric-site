@@ -56,11 +56,12 @@
 .lab-cost output{font-size:clamp(22px,2vw,32px);letter-spacing:-.04em;line-height:1.15}
 .lab-controls p.rate-note{font-size:14px;margin-top:5px}
 #unit-price{text-align:right}
-.lab-result{background:#ece9df;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:20px clamp(20px,2.5vw,38px);overflow-wrap:anywhere}
-.lab-result :is(h3,h5){margin:0 0 3px;font-size:16px;font-weight:600;letter-spacing:-.02em}
-.lab-result :is(p,output){color:var(--quiet);font-size:15px}
-.lab-result a,.tool-quote a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--rust);text-underline-offset:.29em}
-.lab-result a{flex-shrink:0}
+.lab-action{display:flex;align-items:center;justify-content:flex-end;border-top:1px solid var(--line);padding:6px clamp(18px,2vw,32px)}
+#tile .trade-total{flex-wrap:wrap}
+#tile-cost{font-size:clamp(19px,1.8vw,26px)}
+#plan-summary:not(:empty){font-size:15px;color:var(--rust);margin-right:auto}
+.lab-action a,.tool-quote a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--rust);text-underline-offset:.29em}
+.lab-action a{flex-shrink:0}
 .wash-scene{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;min-height:420px}
 .cup-mark path:not(:first-child){display:none}
 [data-art]:not([data-art=sunset]) .cup-mark path:first-child{display:none}
@@ -132,7 +133,7 @@
 #watch-choices button{border-radius:6px;padding:10px 14px;min-height:44px;line-height:1.3;font-size:15px;text-align:left;border:1px solid #cec7ba;background:#fffefb;display:flex;justify-content:space-between;align-items:center;gap:8px}
 #watch-choices button::after{content:"";flex:none;width:6px;height:6px;border:solid var(--rust);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 #watch-choices button:hover{background:#ece9de;border-color:#a5a196}
-#watch-summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+#watch-question:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 /* Show real examples and the next step together. */
 .tool-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.3vw,34px);padding:6px 0}
 .tool-cases .tool-case{display:flex;flex-direction:column;text-decoration:none;font-size:16px;font-weight:400;color:var(--quiet);gap:6px}
@@ -150,7 +151,6 @@
   .lab-panel .lab-layout,.lab-panel .patio-demo{grid-template-columns:minmax(0,1fr) minmax(325px,.92fr)}
   .lab-controls{padding:20px}
   .chat-scene{padding:16px}
-  .lab-result{padding:18px 22px}
   .rental-scene,.watch-scene{padding:20px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -198,8 +198,9 @@
   .lab-controls :is(h2,h4){margin:6px 0}
   .lab-controls p:not(.micro,.rate-note,.chat-explain){font-size:15px}
   .lab-panel .planner-controls fieldset{margin:16px 0}
-  .lab-result{display:block;padding:16px 20px 10px}
-  .lab-result a{margin-top:5px}
+  .lab-action{flex-direction:column;padding:5px 10px;text-align:center}
+  .lab-action a{font-size:15px}
+  #plan-summary:not(:empty){margin:8px auto 0}
   #conversation{height:154px;font-size:14px;padding:10px}
   .chat-input,#replies{padding:8px}
   #replies button{font-size:13px;padding:5px 9px}
@@ -212,7 +213,7 @@
   .lab-browse button{font-size:14px}
   .tool-cases .tool-case{gap:6px 10px}
   .tool-case .tool-label{font-size:14px}
-  .lab-controls,.lab-result{padding:15px}
+  .lab-controls{padding:15px}
   .lab-options span{font-size:13px;gap:4px}
   .colors span:before{width:11px;height:11px}
   .lab-panel .planner-controls fieldset span{padding-inline:5px;gap:4px;font-size:13px}
