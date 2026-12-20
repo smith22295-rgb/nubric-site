@@ -35,7 +35,11 @@
       active=key;
       const description=[tone.labels[0].textContent.trim()+" stone",shade.checked?"Pergola":"Open sky",light.checked?"Evening lights":"Daylight"];
       scene.setAttribute("aria-label","Sample patio, "+description.join(", "));
-      status.textContent=description.join(" · ");
+      const finish=tone.value==="ivory"?"an ivory":"a "+tone.value;
+      const features=[shade.checked?"a pergola":"an open view of the sky","poolside seating"];
+      if(light.checked)features.push("evening lighting");
+      const last=features.pop();
+      status.textContent="I’d like a quote for "+finish+" stone patio with "+features.join(", ")+" and "+last+".";
     }catch{
       if(request!==serial)return;
       shade.checked=active.startsWith("pergola");

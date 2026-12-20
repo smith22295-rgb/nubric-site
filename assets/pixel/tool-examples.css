@@ -1,21 +1,38 @@
-/* Interactive examples share a panel and one always-visible choice list. */
-#offer-tools .lab-heading{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-bottom:clamp(22px,2.4vw,36px)}
-#offer-tools .lab-heading .page-title{margin:0 0 12px;font-size:clamp(42px,5.3vw,78px)}
-.lab-heading p{max-width:57ch}
+/* Each example has a permanent place in the picker and a shareable address. */
+.services.inner:has(#offer-tools:not([hidden])){padding-top:clamp(12px,1.6vw,26px)}
+#offer-tools{max-width:1320px}
+#offer-tools .lab-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0 clamp(20px,2vw,32px)}
+#offer-tools .lab-heading .page-title{margin:0 0 10px;font-size:clamp(44px,5vw,75px)}
+#offer-tools .lab-heading p{max-width:78ch;font-size:clamp(16px,1.32vw,20px);text-wrap:pretty}
 .lab-heading .guide-cta{margin:0;flex:none}
-.tool-lab{margin-bottom:clamp(36px,5vw,68px);--panel:#fffcf6;--edge:var(--line);--sea:#215754}
-.lab-tabs{scroll-margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
-.lab-tabs a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px;color:var(--ink);border-radius:7px;text-decoration:none;font-size:clamp(16px,1.3vw,19px);font-weight:550;line-height:1.18;background:#ebe7dd}
-.lab-tabs svg{width:1.26em;height:1.26em;flex-shrink:0;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.lab-tabs a:hover{background:#e1dbcf}
-.lab-tabs a[aria-selected=true]{background:var(--ink);color:#fffaf1}
-.lab-tabs a[aria-selected=true] svg{color:#ffac6e}
-.lab-panel{border-radius:12px;border:1px solid var(--edge);overflow:clip;background:var(--panel);scroll-margin-top:100px}
-.lab-layout,.lab-panel .patio-demo{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(348px,1fr);border:none;border-radius:0;overflow:visible}
-.lab-panel+.lab-panel{margin-top:18px}
-.lab-ready .lab-panel+.lab-panel{margin:0}
-.tool-lab:not(.lab-ready) .needs-lab{display:none}
-.lab-controls{padding:clamp(22px,2.6vw,40px);align-self:center;min-width:0}
+.tool-lab{margin-bottom:clamp(40px,5vw,72px);--panel:#fffcf6;--edge:var(--line);--sea:#215754;scroll-margin-top:25px}
+.lab-tabs{display:grid;scroll-margin-top:16px;gap:4px;align-self:start}
+.lab-tabs a{display:flex;align-items:center;gap:12px;line-height:1.18;min-height:76px;padding:10px;color:var(--ink);border-radius:8px;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.demo-thumb{display:block;width:52px;height:52px;object-fit:cover;flex-shrink:0;border-radius:6px;background:#e8dfcf}
+.lab-tabs small{display:block;margin-top:4px;font-size:14px;font-weight:450;letter-spacing:0;color:var(--quiet)}
+.lab-tabs a:hover{background:#ebe6dc}
+.lab-tabs a[aria-selected=true]{background:var(--ink);color:#fffcf6}
+.lab-tabs a[aria-selected=true] small{color:#f7d8ad}
+.lab-panel{min-width:0;border-radius:12px;border:1px solid var(--edge);overflow:clip;background:var(--panel);scroll-margin-top:14px}
+.lab-layout,.lab-panel .patio-demo{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(352px,1fr);border:none;border-radius:0;overflow:visible}
+.lab-browse,.tool-lab:not(.lab-ready) .needs-lab{display:none}
+.tool-lab:not(.lab-ready) .lab-panel{margin-top:22px}
+@media(min-width:1080px){
+  .lab-ready{display:grid;grid-template-columns:clamp(233px,18.7vw,262px) minmax(0,1fr);gap:clamp(18px,2vw,32px);align-items:start}
+  .lab-tabs a{position:relative;min-height:clamp(76px,5.95vw,88px)}
+  .lab-tabs a[aria-selected=true]::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+}
+@media(max-width:1079px){
+  .lab-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:14px}
+  .lab-tabs a{background:#eeeae1;min-height:66px;font-size:15px;gap:9px;padding:8px}
+  .demo-thumb{width:44px;height:44px}
+  .lab-tabs small{font-size:13px}
+  .lab-browse{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:6px}
+  .lab-browse button{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:none;background:none;font-size:15px;font-weight:550;line-height:1.25;padding:4px 0;text-align:right}
+  .lab-browse .all-demos{color:var(--rust);text-decoration:underline;text-underline-offset:4px;text-align:left}
+  .lab-browse svg{color:var(--rust);font-size:18px}
+}
+.lab-controls{padding:clamp(20px,2vw,32px);align-self:center;min-width:0}
 .lab-controls :is(h2,h4){font:550 clamp(29px,2.8vw,44px)/1.08 Instrument,sans-serif;color:var(--ink);letter-spacing:-.05em;margin:12px 0 8px}
 .lab-controls p:not(.micro){color:var(--quiet);line-height:1.45;font-size:16px;margin:0}
 .lab-controls .micro{color:var(--rust);font-size:11px;letter-spacing:.13em}
@@ -45,7 +62,7 @@
 .lab-result{background:#ece9df;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:20px clamp(20px,2.5vw,38px);overflow-wrap:anywhere}
 .lab-result :is(h3,h5){margin:0 0 3px;font-size:16px;font-weight:600;letter-spacing:-.02em}
 .lab-result :is(p,output){color:var(--quiet);font-size:15px}
-.lab-result a,.tool-quote a,.more-demos a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--rust);text-underline-offset:.29em}
+.lab-result a,.tool-quote a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:600;color:var(--rust);text-underline-offset:.29em}
 .lab-result a{flex-shrink:0}
 .cup-stage,.wash-scene{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;min-height:420px}
 .cup-stage{background:linear-gradient(158deg,transparent 0 58%,#fff5e24a 58.1%,#ffedcf80),radial-gradient(ellipse at 74% 30%,#f1e5cd,#d3bba1 67%,#ae9074)}
@@ -78,7 +95,6 @@
 .chat-brand{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;font-size:15px;line-height:1.25}
 .chat-brand svg{grid-row:1/3}
 .chat-brand small{font-weight:400;color:var(--quiet);font-size:12px}
-.next-demo{display:none}
 .chat-card button{font-size:14px;font-weight:550;min-height:44px}
 #restart-chat{background:none;border:0;color:var(--rust);padding:0 3px}
 #conversation{padding:18px 15px;height:176px;overflow-y:auto;font-size:15px;scrollbar-width:thin;outline-offset:-3px}
@@ -95,28 +111,97 @@
 .chat-summary dt{color:var(--quiet)}
 .chat-summary dd{margin:0;font-weight:600;text-align:right}
 .lab-controls p.chat-explain{font-size:14px}
-.more-demos{border-top:1px solid var(--line);padding:12px 0 20px}
-.more-demos summary{padding:12px 0;font-weight:550}
-.more-demos div{display:flex;flex-wrap:wrap;gap:0 32px}
+
+/* Itemized turnover quote and home watch intake */
+.rental-scene,.watch-scene{position:relative;isolation:isolate;display:grid;align-items:center;justify-items:center;padding:clamp(20px,3vw,50px)}
+.rental-scene{background:linear-gradient(115deg,#ffffff40,transparent 45%),repeating-linear-gradient(128deg,#ccdbdd 0 17px,#d7e3e3 18px 37px)}
+.rental-bill{width:min(100%,374px);padding:26px 24px 20px;background:#fffef9;box-shadow:0 18px 38px -12px #1c404740;border-radius:3px}
+.bill-title,.bill-total,#bill-items div,.watch-sheet dl div,.watch-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bill-title{font-size:14px;color:#515e60}
+.bill-title span{color:var(--rust)}
+.rental-bill :is(h3,h5){font:italic 400 clamp(26px,2.45vw,38px)/1.1 Georgia,serif;letter-spacing:-.055em;color:#173c40;margin:10px 0 18px}
+#bill-items,.watch-sheet dl{margin:0}
+#bill-items{border-block:1px dashed #aca89b;font-size:15px;padding:12px 0}
+#bill-items div+div,.watch-sheet dl div+div{margin-top:9px}
+#bill-items dd,.watch-sheet dd{margin:0;font-weight:550;text-align:right}
+.bill-total{margin:14px 0;line-height:1.08}
+.bill-total strong{font-size:30px;font-weight:550;letter-spacing:-.04em}
+#bill-foot{margin:0;background:#e4eeee;color:#174043;border-radius:3px;padding:10px;text-align:center;font-size:15px;font-weight:550}
+#rental .lab-cost{margin-top:0}
+#rental .rate-note{font-size:13px}
+.watch-scene{align-items:end;overflow:hidden;background:#344436}
+.watch-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.watch-sheet{padding:18px 22px;width:100%;background:#162922ed;backdrop-filter:blur(10px);border-radius:9px;color:white}
+.watch-sheet .micro{margin-bottom:10px;color:#ffcc97}
+.watch-sheet dt{color:#e2e2d9}
+.watch-heading{border-top:1px solid var(--line);margin:20px 0 4px;padding-top:7px;font-weight:600}
+.watch-heading button,#watch-back{font-size:14px;color:var(--rust);background:none;border:0;min-height:44px;padding:0}
+#watch-question{color:var(--ink);font-size:16px}
+#watch-choices{display:grid;gap:6px;margin-top:14px}
+#watch-choices button{border-radius:6px;padding:10px 14px;min-height:44px;line-height:1.3;font-size:15px;text-align:left;border:1px solid #cec7ba;background:#fffefb;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#watch-choices button::after{content:"";flex:none;width:6px;height:6px;border:solid var(--rust);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+#watch-choices button:hover{background:#ece9de;border-color:#a5a196}
+#watch-summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+/* Show real examples and the next step together. */
+.tool-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.3vw,34px);padding:6px 0}
+.tool-cases .tool-case{display:flex;flex-direction:column;text-decoration:none;font-size:16px;font-weight:400;color:var(--quiet);gap:6px}
+.tool-case img{width:100%;aspect-ratio:1.65;object-fit:cover;object-position:50% 0;border:1px solid var(--line);background:white;border-radius:8px}
+.tool-case .tool-label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--rust);margin-top:9px;font-size:15px;font-weight:550}
+.tool-case strong{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.04em;line-height:1.17;font-weight:550}
+.tool-case:hover .tool-label{text-decoration:underline}
+#offer-tools .tool-quote{display:grid;grid-template-columns:1fr 1.65fr;gap:20px 24px;padding:32px 0 0}
+.tool-quote h2,.tool-quote h4{grid-row:span 2}
+.tool-quote p{font-size:17px;max-width:58ch}
+.tool-quote .quote-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.tool-quote .quote-actions .guide-inquiry{display:inline-flex;background:var(--ink);color:var(--paper);padding:10px 18px;text-decoration:none;border-radius:26px}
+.tool-quote .quote-actions .guide-inquiry:hover{background:var(--rust)}
+@media(min-width:1080px) and (max-width:1250px){
+  .lab-panel .lab-layout,.lab-panel .patio-demo{grid-template-columns:minmax(0,1fr) minmax(325px,.92fr)}
+  .lab-controls{padding:20px}
+  .chat-scene{padding:16px}
+  .cup-art{transform:scale(1.2)}
+  .lab-result{padding:18px 22px}
+  .rental-scene,.watch-scene{padding:20px}
+}
 @media(prefers-reduced-motion:no-preference){
-  .lab-tabs a,.cup-color{transition:background-color .24s,fill .38s}
+  .lab-tabs a,.cup-color{transition:background-color .2s,fill .38s}
+  .tool-case img{transition:transform .22s ease}
+  .tool-case:hover img{transform:translateY(-3px)}
   .lab-ready .lab-panel:not([hidden]){animation:open-tool .28s ease-out}
   @keyframes open-tool{from{opacity:.54;transform:translateY(5px)}}
 }
 @media(max-width:960px){
-  .lab-tabs a{font-size:15px;gap:6px}
   .lab-controls{padding:20px}
   .lab-layout,.lab-panel .patio-demo{grid-template-columns:minmax(0,1fr) minmax(332px,.89fr)}
   .sample-caption{padding:12px 16px}
   .chat-scene{padding:14px}
 }
 @media(max-width:795px){
-  #offer-tools .lab-heading{display:block;padding:10px 0 18px}
+  #offer-tools .lab-heading{display:block;padding:6px 0 12px}
+  .lab-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .lab-tabs a{min-height:58px;gap:7px;font-size:14px;padding:7px}
+  .lab-tabs small{font-size:12px;margin-top:3px}
+  .demo-thumb{width:38px;height:40px}
+  .rental-scene{padding:17px}
+  .rental-bill{padding:14px 18px}
+  #bill-items{font-size:14px;padding-block:9px}
+  #bill-items div+div{margin-top:4px}
+  .bill-total{margin:10px 0}
+  .rental-bill :is(h3,h5){font-size:24px;margin:5px 0 10px}
+  .bill-title,#bill-foot{font-size:13px}
+  .watch-scene{padding:16px;min-height:255px}
+  .watch-sheet{padding:13px 16px;font-size:14px}
+  .tool-cases{grid-template-columns:1fr;gap:0}
+  .tool-cases .tool-case{display:grid;grid-template-columns:minmax(100px,.52fr) 1fr;align-items:center;gap:5px 16px;padding:15px 0;border-top:1px solid var(--line);font-size:15px}
+  .tool-case img{grid-row:span 2}
+  .tool-case .tool-label{margin-top:0;align-self:end;font-size:15px}
+  .tool-case strong{align-self:start;font-size:18px}
+  .tool-case>span:last-child{grid-column:1/-1;margin-top:3px}
+  #offer-tools .tool-quote{display:block}
+  .tool-quote p{font-size:16px;margin-bottom:16px}
   #offer-tools .lab-heading .page-title{font-size:clamp(35px,9.25vw,62px)}
   #offer-tools .lab-heading p{font-size:16px}
   .lab-heading .guide-cta{margin-top:4px;min-height:44px;padding:0 2px;background:none;color:var(--rust);text-decoration:underline;font-weight:600;border:none}
-  .lab-tabs{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-  .lab-tabs a{min-height:49px;padding:8px 5px}
   .lab-layout,.lab-panel .patio-demo{grid-template-columns:minmax(0,1fr)}
   .lab-panel .scene,.cup-stage,.wash-scene{min-height:0;aspect-ratio:1.35;max-height:360px;width:100%}
   .sample-caption{font-size:12px;padding:6px 12px}
@@ -132,16 +217,23 @@
   #replies button{font-size:13px;padding:5px 9px}
   .chat-input input{font-size:16px;padding:0 6px}
   .chat-scene{padding:12px}
-  .next-demo{display:flex;width:100%;align-items:center;justify-content:space-between;padding:14px 2px 10px;min-height:48px;background:none;border:none;color:var(--ink);font-size:15px;font-weight:550}
-  .next-demo svg{color:var(--rust);font-size:20px}
   .chat-card{border-radius:9px}
 }
-@media(max-width:385px){
-  .lab-tabs a{font-size:13px;gap:5px}
+@media(max-width:389px){
+  .lab-tabs a{font-size:13px;gap:6px;padding:6px}
+  .demo-thumb{width:31px;height:37px}
+  .lab-tabs small{font-size:12px}
+  .lab-browse button{font-size:14px}
+  .tool-cases .tool-case{gap:6px 10px}
+  .tool-case .tool-label{font-size:14px}
   .lab-controls,.lab-result{padding:15px}
   .lab-options span{font-size:13px;gap:4px}
   .colors span:before{width:11px;height:11px}
   .lab-panel .planner-controls fieldset span{padding-inline:5px;gap:4px;font-size:13px}
+}
+@media(max-width:354px){
+  .demo-thumb{display:none}
+  .lab-tabs a{padding:7px 9px}
 }
 @media(forced-colors:active){
   .lab-tabs a[aria-selected=true],.lab-options input:checked+span{outline:2px solid Highlight}

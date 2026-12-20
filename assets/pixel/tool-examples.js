@@ -5,34 +5,51 @@
   const tabs = [...lab.querySelectorAll(".lab-tabs a")];
   const panels = tabs.map(tab => find(tab.hash));
   const standalone = !document.querySelector("#studio");
+  const menu = find(".lab-tabs");
+  const rail = matchMedia("(min-width: 1080px)");
+  const phone = matchMedia("(max-width: 795px)");
+  function orient(){
+    menu.setAttribute("aria-orientation",rail.matches?"vertical":"horizontal");
+  }
   function select(index) {
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", i === index);
       tab.tabIndex = i === index ? 0 : -1;
       panels[i].hidden = i !== index;
     });
-    find(".next-demo span").textContent = "Next demo · " + tabs[(index+1) % tabs.length].textContent;
+    const following = tabs[(index+1) % tabs.length].querySelector("span");
+    find(".next-demo span").textContent = "Next · " + following.firstChild.textContent;
     if (index === 0) renderProduct();
   }
   function fromURL() {
-    const index = tabs.findIndex(tab => tab.hash === location.hash);
-    if (index < 0 && !standalone && location.hash !== "#offer-tools") return;
-    select(Math.max(0, index));
-    if (index >= 0 && standalone) {
-      requestAnimationFrame(() => find(".lab-tabs").scrollIntoView({block:"start"}));
-    }
+    const hash = location.hash.split("?")[0];
+    const index = tabs.findIndex(tab => tab.hash === hash);
+    if (index < 0 && !standalone && hash !== "#offer-tools") return;
+    select(Math.max(0,index));
+    if (index >= 0) requestAnimationFrame(()=>reveal(index));
+  }
+  function reveal(index) {
+    const target = phone.matches ? panels[index] : lab;
+    target.scrollIntoView({block:"start",behavior:"instant"});
   }
   function activate(i) {
     select(i);
     if (standalone) history.replaceState(history.state, "", tabs[i].hash);
+    else if (location.hash !== "#offer-tools") history.replaceState(history.state, "", "#offer-tools");
   }
   find(".next-demo").addEventListener("click",() => {
-    const next = (panels.findIndex(panel => !panel.hidden)+1) % tabs.length;
+    const next = (panels.findIndex(panel=>!panel.hidden)+1)%tabs.length;
     activate(next);
-    tabs[next].focus({preventScroll:true});
-    find(".lab-tabs").scrollIntoView({block:"start"});
+    panels[next].focus({preventScroll:true});
+    reveal(next);
   });
-  find(".lab-tabs").setAttribute("role", "tablist");
+  find(".all-demos").addEventListener("click",() => {
+    tabs[panels.findIndex(panel=>!panel.hidden)].focus({preventScroll:true});
+    menu.scrollIntoView({block:"start"});
+  });
+  menu.setAttribute("role","tablist");
+  orient();
+  rail.addEventListener("change",orient);
   tabs.forEach((tab, i) => {
     tab.setAttribute("role","tab");
     tab.setAttribute("aria-controls",panels[i].id);
@@ -42,17 +59,18 @@
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       activate(i);
+      if (!rail.matches && event.detail > 0) reveal(i);
     });
     tab.addEventListener("keydown", event => {
-      const next = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:tabs.length-1, " ":i}[event.key];
+      const step = rail.matches ? 1 : phone.matches ? 2 : 3;
+      const next = {ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-step, ArrowDown:i+step, Home:0, End:tabs.length-1, " ":i}[event.key];
       if (next === undefined) return;
       event.preventDefault();
       const dest = (next+tabs.length) % tabs.length;
-      tabs[dest].focus({preventScroll:true});
+      tabs[dest].focus();
       activate(dest);
     });
   });
-
   const dollars = amount => "$" + amount.toLocaleString("en-US", {
     minimumFractionDigits: Number.isInteger(amount) ? 0 : 2
   });
@@ -102,6 +120,74 @@
     find("#wash-total").textContent = price;
   }
   find("#estimate").addEventListener("input",estimate);
+
+
+  // The full-page examples and this picker share the same prices and intake paths.
+  const {calculateEstimate,advanceIntake,intakeSummary,startIntake,dollars:formatCents} = window.NubricPropertyTools;
+  const rental = find("#rental");
+  function row(label, value) {
+    const block = document.createElement("div");
+    const key = document.createElement("dt");
+    const detail = document.createElement("dd");
+    key.textContent = label;
+    detail.textContent = value;
+    block.append(key,detail);
+    return block;
+  }
+  function updateBill() {
+    const beds = find('[name="bedrooms"]:checked').value;
+    const extras = new Set([...rental.querySelectorAll('input[type=checkbox]:checked')].map(el=>el.value));
+    const {items,totalCents} = calculateEstimate(beds,extras);
+    const visits = Number(find("#visit-count").value);
+    const total = formatCents(totalCents*visits);
+    find("#bill-items").replaceChildren(...items.map(item=>row(item.label,formatCents(item.cents))));
+    find("#per-visit").textContent = formatCents(totalCents);
+    find("#rental-total").textContent = total;
+    const count = visits + (visits===1?" visit":" visits");
+    find("#bill-foot").textContent = count+" this month · "+total;
+    find("#rental-list").textContent = [...items.map(item=>item.label), count, total].join(" · ");
+  }
+  rental.addEventListener("input",updateBill);
+  updateBill();
+
+  const historySteps = [startIntake()];
+  const options = find("#watch-choices");
+  const previous = find("#watch-back");
+  function showStep(focus = false) {
+    const current = historySteps[historySteps.length-1];
+    const entries = Object.entries(current.details);
+    find("#watch-details").replaceChildren(...(entries.length ? entries : [["Service","Choose an option"]]).map(pair=>row(...pair)));
+    find("#watch-question").textContent = current.reply;
+    find("#watch-summary").textContent = current.complete ? intakeSummary(current)
+      : entries.length ? entries.map(([,value])=>value).join(" · ") : "A short request with the property, service and schedule.";
+    options.replaceChildren();
+    for (const choice of current.choices) {
+      if (choice.id === "restart" || choice.id === "review") continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = choice.label;
+      button.dataset.answer = choice.id;
+      options.append(button);
+    }
+    previous.hidden = historySteps.length < 2;
+    if (focus) (options.firstElementChild || find("#watch-summary")).focus();
+  }
+  options.addEventListener("click",event => {
+    const choice = event.target.closest("button")?.dataset.answer;
+    if (!choice) return;
+    const current = historySteps[historySteps.length-1];
+    historySteps.push(advanceIntake(current,choice));
+    showStep(event.detail===0);
+  });
+  previous.addEventListener("click",event => {
+    if (historySteps.length>1) historySteps.pop();
+    showStep(event.detail===0 || historySteps.length===1);
+  });
+  find("#watch-reset").addEventListener("click",event => {
+    historySteps.length=1;
+    showStep(event.detail===0);
+  });
+  showStep();
 
   // This is a local conversation preview. No network, contact capture or chat storage.
   const log = find("#conversation");
@@ -218,5 +304,5 @@
   lab.classList.add("lab-ready");
   fromURL();
   window.addEventListener("hashchange",fromURL);
-  window.addEventListener("pageshow",() => {renderProduct();estimate();});
+  window.addEventListener("pageshow",() => {renderProduct();estimate();updateBill();});
 })();
