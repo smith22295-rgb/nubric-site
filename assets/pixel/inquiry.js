@@ -16,7 +16,7 @@
   }
   const feature = query.get("feature");
   if (query.get("service") === "custom" && !notes.value.trim() &&
-      ["Rental cleaning calculator","Home watch inquiry"].includes(feature)) {
+      ["Rental cleaning calculator","Home watch inquiry","Boat wrap designer","Fishing charter planner","Remodel visualizer","Tile order calculator","Landscape lighting designer","Restoration intake map"].includes(feature)) {
     notes.value = "I liked the " + feature.toLowerCase() + " demo. Can we discuss a similar tool for my business?\n\nMy idea:\n";
   }
   function updateEmail() {
@@ -26,7 +26,7 @@
     let extra = project || "";
     if (service.value === query.get("service")) {
       if (isShop && /^[1-9][0-9]{0,14}$/.test(count)) extra = count + (count === "1" ? " product" : " products");
-      if (service.value === "custom" && ["Outdoor-living visualizer","Service estimate tool","Product builder","AI assistant","Rental cleaning calculator","Home watch inquiry"].includes(query.get("feature"))) extra = query.get("feature");
+      if (service.value === "custom" && ["Outdoor-living visualizer","Service estimate tool","Product builder","AI assistant","Rental cleaning calculator","Home watch inquiry","Boat wrap designer","Fishing charter planner","Remodel visualizer","Tile order calculator","Landscape lighting designer","Restoration intake map"].includes(query.get("feature"))) extra = query.get("feature");
     }
     email.href = "mailto:info@nubric.dev?subject=" + encodeURIComponent([label,extra].filter(Boolean).join(" — "));
   }

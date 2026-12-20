@@ -20,7 +20,7 @@ Individual project pages use the studio masthead and footer, an italic accent in
 
 - Keep the intro controls compact. The visible pill is 28px tall with a 44px touch area. Show the timeline during playback. Use line icons for arrows so phones render them consistently.
 - Follow the studio desk with a short explanation of working with Adam and direct links to services by customer goal. Keep package prices aligned with the service guides.
-- On Custom Tools & AI, give every example a visible place on one page. Use a vertical picker beside the demo on desktop, a three-column picker on tablets and two columns on phones. Include a direct way back to the choices and a next example button on smaller screens. Preserve selections when switching between examples.
+- On Custom Tools & AI, give every example a visible place on one page. Use a vertical picker beside the demo on desktop, a four-column picker on tablets and three columns on phones. Include a direct way back to the choices and a next example button on smaller screens. Preserve selections when switching between examples.
 - Show what the business would receive. Label sample pricing and scripted chat clearly. Carry only the selected tool name into the inquiry. Check the finished engraving, quantity pricing, minimum charge, all patio combinations, chat handoff and keyboard navigation.
 
 ## Commercial and publishing details
