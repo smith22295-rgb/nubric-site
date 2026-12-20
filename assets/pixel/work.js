@@ -95,7 +95,7 @@
     const [route,label,service]=details[id];
     const guides = {shops:"/online-stores", websites:"/websites", tools:"/custom-tools"};
     find("#related-service").href=guides[route];
-    find("#related-service").textContent=label+" →";
+    find("#related-service .link-text").textContent=label;
     find("#project-ask").href="/contact?service="+service+"&example="+id+"#project-brief";
     selectShot(currentShot);
   }

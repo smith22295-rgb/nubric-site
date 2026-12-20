@@ -4,7 +4,7 @@
   // A later choice always supersedes an earlier request on slow connections.
   const planner=document.querySelector(".patio-demo");
   const scene=planner.querySelector(".scene");
-  const status=planner.querySelector("output");
+  const status=document.querySelector("#plan-summary");
   const shade=planner.querySelector("#pergola");
   const light=planner.querySelector("#evening");
   const initial=scene.querySelector(".scene-layer");

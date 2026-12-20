@@ -21,7 +21,7 @@
     let extra = project || "";
     if (service.value === query.get("service")) {
       if (isShop && /^[1-9][0-9]{0,14}$/.test(count)) extra = count + (count === "1" ? " product" : " products");
-      if (service.value === "custom" && query.get("feature") === "Outdoor-living visualizer") extra = "Outdoor-living visualizer";
+      if (service.value === "custom" && ["Outdoor-living visualizer","Service estimate tool","Product builder","AI assistant"].includes(query.get("feature"))) extra = query.get("feature");
     }
     email.href = "mailto:info@nubric.dev?subject=" + encodeURIComponent([label,extra].filter(Boolean).join(" — "));
   }

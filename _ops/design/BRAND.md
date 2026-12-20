@@ -16,6 +16,13 @@ Lead the homepage with starting prices and a link to Services. “Explore the wo
 
 Individual project pages use the studio masthead and footer, an italic accent in the project name and a dark frame around the original screenshots. On desktop, each feature explanation sits beside its screenshot. On phones, the screenshot comes first. Link back to the project's own selection in the Work carousel.
 
+## Interaction details
+
+- Keep the intro controls compact. The visible pill is 28px tall with a 44px touch area. Show the timeline during playback. Use line icons for arrows so phones render them consistently.
+- Follow the studio desk with a short explanation of working with Adam and direct links to services by customer goal. Keep package prices aligned with the service guides.
+- On Custom Tools & AI, show four choices beside the working example or above it. A short selector keeps the first example in view earlier than a photo directory. On phones use two rows and a next-demo link below the result.
+- Show what the business would receive. Label sample pricing and scripted chat clearly. Carry only the selected tool name into the inquiry. Check the finished engraving, quantity pricing, minimum charge, all patio combinations, chat handoff and keyboard navigation.
+
 ## Commercial and publishing details
 
 - Websites start at $299, $499 and $699. Shopify tiers are $699, $999, $1,699 and $2,499.

@@ -26,6 +26,12 @@
   const screen = find("#screen-image");
   const filmButton = find(".film-control");
   const filmLabel = find(".film-label");
+  function setFilmAction(label) {
+    const action = label.split(" ")[0];
+    filmButton.dataset.mode = action.toLowerCase();
+    filmLabel.textContent = action;
+    filmButton.setAttribute("aria-label",label);
+  }
   const scrub = find(".scrub");
   const caption = find(".shot-caption span");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -212,8 +218,7 @@
     resetPixels();
     camera?.reset();
     setImmersive(false);
-    filmLabel.textContent="Replay opening";
-    find(".replay-icon").textContent="↺";
+    setFilmAction("Replay opening");
     scrub.value=100;
     stage.style.setProperty("--progress",1);
   }
@@ -223,8 +228,7 @@
     stage.classList.add("playing");
     stage.classList.toggle("scrubbing",pausedAt != null);
     camera.measure();
-    filmLabel.textContent = pausedAt == null ? "Skip opening" : "Play from here";
-    find(".replay-icon").textContent = pausedAt == null ? "→" : "▷";
+    setFilmAction(pausedAt == null ? "Skip opening" : "Play from here");
     animation = {start:performance.now(),pausedAt};
     render(animation.start);
   }
@@ -236,8 +240,7 @@
     pendingSeek=pausedAt;
     stage.style.setProperty("--progress",pausedAt??0);
     scrub.value=(pausedAt??0)*100;
-    filmLabel.textContent="Skip opening";
-    find(".replay-icon").textContent="→";
+    setFilmAction("Skip opening");
     setImmersive(phone.matches);
     if(preparedProject===screen.src){begin(pausedAt);return;}
     loadLimit=setTimeout(()=>{if(request===playRequest)finish();},2500);
@@ -254,7 +257,7 @@
     if(animation?.pausedAt != null){
       cancelAnimationFrame(frameId);
       animation.start=performance.now()-animation.pausedAt*duration;
-      animation.pausedAt=null;stage.classList.remove("scrubbing");filmLabel.textContent="Skip opening";find(".replay-icon").textContent="→";
+      animation.pausedAt=null;stage.classList.remove("scrubbing");setFilmAction("Skip opening");
       render(performance.now());
     }else if(animation) finish();
     else play();
@@ -275,7 +278,7 @@
       cancelAnimationFrame(frameId);frameId=0;
       animation.pausedAt=value;stage.classList.add("scrubbing");render(performance.now());
     }
-    filmLabel.textContent="Play from here";find(".replay-icon").textContent="▷";
+    setFilmAction("Play from here");
   });
   window.addEventListener("resize", () => {
     landing?.cancel();

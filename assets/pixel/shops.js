@@ -24,7 +24,7 @@
     shopAsk.hidden=!valid;
     if(!valid)shopAsk.removeAttribute("href");
     if(valid){
-      shopAsk.textContent=tier?"Ask about Shop "+tier.dataset.limit+" ↗":"Request a catalog quote ↗";
+      shopAsk.querySelector(".link-text").textContent=tier?"Ask about Shop "+tier.dataset.limit:"Request a catalog quote";
       shopAsk.href="/contact?service=shop"+(tier?tier.dataset.limit:"custom")+"&products="+quantity+"#project-brief";
     }
     guideLink.href=valid?shopAsk.href:"/contact#project-brief";
