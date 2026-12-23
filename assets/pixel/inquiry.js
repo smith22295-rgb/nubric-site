@@ -10,21 +10,6 @@
     ["foodplot","Food Plot Calculator"]
   ]);
   const query = new URLSearchParams(location.search);
-  if (query.get("service") === "launch" && query.get("preview") === "1") {
-    try {
-      const key = "nubric-launch-draft";
-      const draft = JSON.parse(sessionStorage.getItem(key));
-      sessionStorage.removeItem(key);
-      if (draft?.expires > Date.now() && typeof draft.note === "string" && !notes.value.trim()) {
-        notes.value = draft.note.slice(0, 500);
-        const business = document.querySelector("#brief-business");
-        if (business && draft.business && !business.value.trim()) {
-          business.value = String(draft.business).slice(0, 48);
-          business.closest("details").open = true;
-        }
-      }
-    } catch { /* Leave the inquiry usable if storage is disabled. */ }
-  }
   const project = projects.get(query.get("example"));
   if (project && !notes.value.trim()) {
     notes.value = "I liked " + project + " in your portfolio. Can we discuss something similar for my business?\n\nMy idea:\n";
