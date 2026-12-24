@@ -26,7 +26,7 @@ Individual project pages use the studio masthead and footer, an italic accent in
 ## Commercial and publishing details
 
 - Websites start at $299, $499 and $699. Shopify tiers are $699, $999, $1,699 and $2,499.
-- Business Launch is $699. Its price explanation distinguishes the Nubric invoice from the client's covered first-year domain and mailbox bills. Preserve the terms when changing the design.
+- Show Business Launch as starting at $699. Keep the first-year domain and mailbox breakdown in the individual quote, off the public page. The underlying payment terms are unchanged.
 - Introduce iOS work in Services with HourMark. Keep support, privacy, terms and account-deletion pages for both apps at their existing URLs.
 - Keep the approved family portrait and the attributed Harmony feedback. The About page focuses on Adam's web and software work.
 - Preserve consent-controlled analytics, the protected inquiry forms and their confirmation page. Footer links should include privacy choices and the understated Nubric credit.
