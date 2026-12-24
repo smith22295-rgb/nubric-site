@@ -17,7 +17,6 @@
     harmony:["websites","See website pricing","unsure"],
     performance:["websites","See website pricing","unsure"],
     engraving:["shops","Compare shop tiers","unsure"],
-    axiom:["tools","Explore custom ordering","custom"],
     forge:["tools","Explore custom ordering","custom"],
     foodplot:["tools","Explore interactive tools","content"]
   };
