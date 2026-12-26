@@ -28,7 +28,7 @@ Individual project pages use the studio masthead and footer, an italic accent in
 - Websites start at $299, $499 and $699. Shopify tiers are $699, $999, $1,699 and $2,499.
 - Show Business Launch as starting at $699. Keep the first-year domain and mailbox breakdown in the individual quote, off the public page. The underlying payment terms are unchanged.
 - Introduce iOS work in Services with HourMark. Keep support, privacy, terms and account-deletion pages for both apps at their existing URLs.
-- Keep the approved family portrait and the attributed Harmony feedback. The About page focuses on Adam's web and software work.
+- The About page leads with the studio, client work and what customers can expect. Briefly identify Adam as the project lead and keep the approved Harmony testimonial attributed.
 - Preserve consent-controlled analytics, the protected inquiry forms and their confirmation page. Footer links should include privacy choices and the understated Nubric credit.
 - Keep production assets for the cinematic pages in `assets/pixel/`. Existing demos and detailed reference pages retain their dedicated assets.
 
