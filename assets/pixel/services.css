@@ -65,16 +65,32 @@
 .service-extras strong { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: clamp(17px, 1.55vw, 22px); font-weight: 550; letter-spacing: -.035em; }
 .service-extras i { color: var(--rust); }
 .service-extras span { display: block; margin-top: 5px; color: var(--quiet); max-width: 37ch; }
-.apps-offer { display:flex; flex-wrap:wrap; align-items:center; gap:20px clamp(32px,6vw,96px); border-top:1px solid var(--line); margin-top:clamp(30px,4vw,58px); padding-top:25px; }
-.apps-offer > div { flex:1 1 300px; }
-.apps-offer h3 { font-size:clamp(22px,2vw,30px); line-height:1.15; letter-spacing:-.045em; }
-.apps-offer p { margin:7px 0; max-width:53ch; color:var(--quiet); }
-.apps-offer > div > a, .store-link { font-size:14px; font-weight:600; }
-.app-example { display:inline-flex; align-items:center; gap:14px; text-decoration:none; }
+.apps-offer {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  align-items:center;
+  gap:24px clamp(30px,5vw,76px);
+  margin-top:clamp(30px,4vw,58px);
+  padding:clamp(22px,3.4vw,48px);
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#eee8dd;
+  scroll-margin-top:20px;
+}
+.apps-offer h2 { font-size:clamp(28px,3vw,44px); line-height:1.08; letter-spacing:-.05em; }
+.apps-offer p { margin:10px 0 14px; max-width:49ch; color:var(--quiet); }
+.app-actions { display:flex; flex-wrap:wrap; align-items:center; gap:2px 18px; }
+.app-actions a { display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:600; }
+.app-actions .button { background:var(--ink); color:var(--paper); }
+.app-actions .button:hover { background:var(--rust); color:white; }
+.app-example { display:flex; align-items:center; gap:14px; text-decoration:none; }
 .app-example img { border-radius:14px; flex:none; }
-.app-example strong,.app-example small,.store-link { display:block; }
+.app-example strong, .app-example small, .store-link { display:block; }
 .app-example small { font-size:14px; color:var(--quiet); }
-.store-link { text-decoration:underline; text-underline-offset:.24em; margin-top:3px; }
+.store-link { text-decoration:underline; text-underline-offset:.24em; margin-top:3px; font-size:14px; font-weight:600; }
+@media (max-width:700px) {
+  .apps-offer { grid-template-columns:1fr; }
+}
 .service-consult, .guide-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 28px; border-top: 1px solid var(--line); padding-top: 23px; margin-top: clamp(30px, 4vw, 58px); }
 .service-consult a, .guide-end a, .guide-section a { font-weight: 600; text-decoration-thickness: 1px; }
 .offer-guide { max-width: 1190px; margin: 0 auto; }

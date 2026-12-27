@@ -294,3 +294,18 @@ html:has(.opening-dialog[open]){overflow:hidden}
 .studio-next nav i{grid-area:1/2/3/3;color:var(--rust);font-size:22px}
 .studio-next a:hover strong{text-decoration:underline}
 @media(max-width:800px){.studio-next{grid-template-columns:1fr;gap:24px;padding-block:38px}.studio-next nav a{padding:13px 0}.studio-next>div>a{margin-top:7px}}
+
+.studio-side-project {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  margin-top:clamp(36px,4.5vw,64px);
+  padding-top:clamp(22px,3vw,36px);
+  border-top:1px solid var(--line);
+}
+.studio-side-project img { width:104px; height:auto; border-radius:5px; }
+.studio-side-project > div { flex:1 1 240px; }
+.studio-side-project h2 { font-size:clamp(22px,2vw,29px); letter-spacing:-.035em; }
+.studio-side-project p { max-width:55ch; margin-top:4px; color:var(--quiet); }
+.studio-side-project a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
