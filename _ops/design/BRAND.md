@@ -29,6 +29,7 @@ Individual project pages use the studio masthead and footer, an italic accent in
 - Show Business Launch as starting at $699. Keep the first-year domain and mailbox breakdown in the individual quote, off the public page. The underlying payment terms are unchanged.
 - Introduce iOS work in Services with HourMark. Keep support, privacy, terms and account-deletion pages for both apps at their existing URLs.
 - The About page leads with the studio, client work and what customers can expect. Use a small solo portrait to introduce Adam, the project lead. Keep the Harmony testimonial attributed.
+- Give Panic Rev Studios its own page. Link to it quietly at the end of About.
 - Preserve consent-controlled analytics, the protected inquiry forms and their confirmation page. Footer links should include privacy choices and the understated Nubric credit.
 - Keep production assets for the cinematic pages in `assets/pixel/`. Existing demos and detailed reference pages retain their dedicated assets.
 
