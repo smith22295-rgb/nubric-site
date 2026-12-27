@@ -24,7 +24,7 @@
 }
 *, *::before, *::after { box-sizing:border-box; }
 body { margin:0; color:var(--paper); background:var(--night); font:17px/1.55 Instrument,system-ui,sans-serif; }
-main :where(h1,h2,p,figure,blockquote) { margin:0; }
+main :where(h1,h2,p,figure) { margin:0; }
 a,button { color:inherit; text-underline-offset:.22em; -webkit-tap-highlight-color:transparent; }
 button { background:none; border:0; padding:0; font:inherit; cursor:pointer; }
 a:hover, button:hover { color:var(--blue); }
@@ -145,7 +145,7 @@ main svg { fill:none; stroke:currentColor; stroke-width:1.9; width:20px; height:
   clip-path:inset(0 var(--remaining,85%) 0 0);
 }
 
-/* The studio's statement and the developer's voice. */
+/* Studio story and featured game. */
 .rev-story { background:#aceefa; color:var(--ink); outline-offset:-6px; }
 .rev-intro,.rev-game { display:grid; grid-template-columns:1fr 1fr; gap:6vw; align-items:center; padding-block:var(--space); }
 .rev-intro h2 {
@@ -157,21 +157,7 @@ main svg { fill:none; stroke:currentColor; stroke-width:1.9; width:20px; height:
 }
 .rev-intro p,.rev-game-copy p:not(.rev-development) { font-size:clamp(18px,1.55vw,24px); font-weight:500; line-height:1.5; letter-spacing:-.016em; }
 .rev-intro p+p { margin-top:1em; }
-.rev-quote {
-  max-width:1060px;
-  text-align:center;
-  padding-block:var(--space);
-}
-.rev-quote blockquote {
-  font-size:clamp(26px,3vw,50px);
-  font-weight:560;
-  line-height:1.17;
-  letter-spacing:-.04em;
-  text-wrap:balance;
-}
-.rev-quote figcaption { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:32px; text-align:left; font-weight:650; line-height:1.3; }
-.rev-quote small { display:block; color:var(--muted); font-weight:480; font-size:15px; }
-.rev-game { grid-template-columns:.83fr 1.55fr; border-block:1px solid #263339; }
+.rev-game { grid-template-columns:.83fr 1.55fr; border-bottom:1px solid #263339; }
 .rev-development { color:var(--blue); font-size:16px; font-weight:620; }
 .rev-game h2 img { width:min(100%,365px); margin:16px 0 20px -1%; }
 .rev-game-copy p:not(.rev-development) { font-size:clamp(17px,1.4vw,21px); color:#d1dee1; }
@@ -201,9 +187,6 @@ body:not(:has(.analytics-choice)) .analytics-settings { display:none; }
 @media(max-width:860px) {
   .rev-intro,.rev-game { grid-template-columns:1fr; gap:32px; }
   .rev-intro h2 { font-size:clamp(52px,12vw,90px); max-width:15ch; }
-  .rev-quote { text-align:left; }
-  .rev-quote blockquote { text-wrap:pretty; }
-  .rev-quote figcaption { justify-content:start; margin-top:24px; }
   .rev-game h2 img { width:min(65vw,320px); }
   .rev-visit { margin-top:20px; }
 }
