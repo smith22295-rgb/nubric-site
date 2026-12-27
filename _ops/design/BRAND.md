@@ -29,8 +29,14 @@ Individual project pages use the studio masthead and footer, an italic accent in
 - Show Business Launch as starting at $699. Keep the first-year domain and mailbox breakdown in the individual quote, off the public page. The underlying payment terms are unchanged.
 - Introduce iOS work in Services with HourMark. Keep support, privacy, terms and account-deletion pages for both apps at their existing URLs.
 - The About page leads with the studio, client work and what customers can expect. Use a small solo portrait to introduce Adam, the project lead. Keep the Harmony testimonial attributed.
-- Link to Panic Rev Studios quietly at the end of About. Its dedicated BRAAP showcase uses Panic Rev’s cyan and dark palette, in-game imagery and a direct link to PlayBRAAP.com.
+- Link to Panic Rev Studios quietly at the end of About. Lead with the studio and its approach to riding simulation. Feature BRAAP below with its official logo, an in-game capture and a direct PlayBRAAP.com link. Keep generated dirt-bike imagery out of this page.
 - Preserve consent-controlled analytics, the protected inquiry forms and their confirmation page. Footer links should include privacy choices and the understated Nubric credit.
 - Keep production assets for the cinematic pages in `assets/pixel/`. Existing demos and detailed reference pages retain their dedicated assets.
+
+## Panic Rev Studios
+
+Use the original white and electric cyan (#00e5ff) Race Ink mark on near-black (#020608), Instrument Sans for text and Barlow Condensed Black Italic for the statement and riding controls. Keep the wordmark centered over the wireframe terrain. The entrance fills the screen, with the throttle above the instrument row on phones. The studio story and game sit within a 1350px column with generous section breaks. Keep the trip down the track optional, sound off by default and a stationary view for reduced motion. Scrolling, the Studio and BRAAP shortcuts, and the return to About work without taking the ride.
+
+## Release checks
 
 Before publishing, run `python _ops/security/verify.py`, inspect mobile and desktop pages, and verify navigation, the opening, portfolio selections, pricing and form validation. New indexable routes need their own canonical address and an entry in `sitemap.xml`.
