@@ -102,7 +102,10 @@ for relative in files:
         require(all(identifier in text for identifier in ['brief-draft','brief-copy','brief-botcheck']),relative+': missing fallback or spam control.')
         require('mailto:info@nubric.dev' in p.resources,relative+': missing direct email option.')
         require(not any('formaction' in field for field in p.fields),relative+': unexpected alternate form destination.')
-        require(any(src.startswith('/assets/pixel/inquiry.js?') for src in p.resources),relative+': missing inquiry script.')
+        for ext in ['js','css']:
+            asset='assets/pixel/inquiry.'+ext
+            version=hashlib.sha256((ROOT/asset).read_text(encoding='utf8').encode()).hexdigest()[:10]
+            require('/'+asset+'?v='+version in p.resources,relative+': missing or stale '+asset)
         forms+=len(inquiries)
 
 require(pages>=32,'Expected studio, portfolio and retained app-support pages were not all checked.')
