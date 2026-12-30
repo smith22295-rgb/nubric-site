@@ -97,7 +97,9 @@ for relative in files:
     require(not any(form.get('action') for form in p.forms), relative+': unexpected form destination.')
     if relative in {'contact.html','start-a-project.html'}:
         inquiries=[form for form in p.forms if form.get('id')=='project-brief']
-        require(len(inquiries)==1 and inquiries[0].get('data-delivery')=='draft',relative+': missing local inquiry draft.')
+        require(len(inquiries)==1 and inquiries[0].get('data-delivery')=='direct' and inquiries[0].get('data-key')=='58efb666-70b6-4c2c-9843-2498f1222def',relative+': unexpected public inquiry form ID.')
+        require(set(directives.get('connect-src',[]))=={"'self'",'https://api.web3forms.com/submit','https://www.googletagmanager.com','https://*.google-analytics.com','https://*.google.com'},relative+': invalid inquiry connection policy.')
+        require(all(identifier in text for identifier in ['brief-draft','brief-copy','brief-botcheck']),relative+': missing fallback or spam control.')
         require('mailto:info@nubric.dev' in p.resources,relative+': missing direct email option.')
         require(not any('formaction' in field for field in p.fields),relative+': unexpected alternate form destination.')
         require(any(src.startswith('/assets/pixel/inquiry.js?') for src in p.resources),relative+': missing inquiry script.')
@@ -107,4 +109,4 @@ require(pages>=32,'Expected studio, portfolio and retained app-support pages wer
 require(forms==2,'Expected two inquiry forms.')
 if errors:
     print(json.dumps({'passed':False,'errors':errors},indent=2));sys.exit(1)
-print(json.dumps({'passed':True,'publicFilesChecked':len(files),'protectedHtmlPages':pages,'localInquiryDrafts':forms,'secretPatternMatches':0,'unsafeInlineScripts':0},indent=2))
+print(json.dumps({'passed':True,'publicFilesChecked':len(files),'protectedHtmlPages':pages,'directInquiryForms':forms,'secretPatternMatches':0,'unsafeInlineScripts':0},indent=2))

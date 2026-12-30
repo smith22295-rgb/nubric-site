@@ -82,7 +82,23 @@
     }
   });
 
+  let sending = false;
+  let sent = false;
+  const byEmail = field('draft');
+  const title = primary.firstChild;
+  const inputs = [service, field('name'), field('email'), notes, field('business'), field('timing')];
+
+  function updateButton() {
+    primary.disabled = sending || sent;
+    byEmail.disabled = sending;
+    copy.disabled = sending;
+    title.nodeValue = sending ? 'Sending… ' : sent ? 'Inquiry sent ' : 'Send inquiry ';
+  }
+
   function clearFeedback() {
+    if (sending) return;
+    sent = false;
+    updateButton();
     text.hidden = true;
     text.value = '';
     status.textContent = '';
@@ -92,8 +108,56 @@
   }
   form.addEventListener('input',clearFeedback);
   service.addEventListener('change',describe);
+  byEmail.addEventListener('click', () => {
+    describe();
+    draft();
+  });
+
+  async function deliver() {
+    const data = new FormData();
+    data.set('access_key', form.dataset.key);
+    data.set('subject', 'Nubric website inquiry — ' + field('service-description').value);
+    data.set('from_name', 'Nubric website');
+    data.set('name', field('name').value.trim());
+    data.set('email', field('email').value.trim());
+    data.set('service', field('service-description').value);
+    data.set('message', notes.value.trim());
+    for (const key of ['business','timing']) {
+      const value = field(key).value.trim();
+      if (value) data.set(key, value);
+    }
+    if (field('botcheck').checked) {
+      status.textContent = 'Please use the email option below to send your inquiry.';
+      return;
+    }
+    sending = true;
+    updateButton();
+    for (const input of inputs) input.disabled = true;
+    status.textContent = 'Sending your inquiry…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const result = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', body: data, headers: { Accept: 'application/json' },
+        credentials: 'omit', redirect: 'error', signal: controller.signal,
+        referrerPolicy: 'origin'
+      });
+      if (!result.ok || (await result.json()).success !== true) throw new Error('Unconfirmed');
+      sent = true;
+      status.textContent = 'Thanks! Your inquiry was submitted. We aim to reply within one business day.';
+    } catch {
+      status.textContent = 'We couldn’t confirm your inquiry. Your details are still here. Try again or send by email below.';
+    } finally {
+      clearTimeout(timeout);
+      sending = false;
+      for (const input of inputs) input.disabled = false;
+      updateButton();
+    }
+  }
+
   form.addEventListener('submit',event=>{
     event.preventDefault();
+    if (sending || sent) return;
     for (const input of [field('name'),notes]) {
       if (!input.value.trim()) {
         input.setCustomValidity(input === notes ? 'Tell us about your project.' : 'Enter your name.');
@@ -102,7 +166,11 @@
       }
     }
     describe();
-    draft();
+    if (!window.fetch || !window.AbortController || !form.dataset.key) {
+      status.textContent = 'Use the email option below to send this inquiry.';
+      return;
+    }
+    deliver();
   });
   describe();
   window.addEventListener('pageshow',describe);

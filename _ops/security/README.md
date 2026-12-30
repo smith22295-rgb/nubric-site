@@ -10,9 +10,7 @@ an explicit referrer policy. Scripts run from this site; optional, consent-based
 Analytics can load the official Google tag. Inline executable scripts, event
 handlers, eval, base-URL replacement, frames, plug-ins and workers are disabled.
 Structured-data scripts have content hashes. Inline styles remain necessary for
-the visual effects and page layouts. The contact pages prepare an email draft on the visitor’s device.
-Browser POSTs are blocked and visitors choose when to send their email.
-Keep the copy option for long messages and visitors without a mail app.
+the visual effects and page layouts. The two inquiry pages may send requests to the Web3Forms submit endpoint only after a visitor chooses Send inquiry. The form ID is public and must point to the verified Nubric inbox. Keep native POSTs blocked, customer data out of URLs, the opt-in analytics boundary intact, and email and copy options available after a provider failure.
 
 Run `python3 _ops/security/verify.py` before publishing. GitHub Actions runs the
 same checks on pushes and pull requests with read-only permissions and a pinned

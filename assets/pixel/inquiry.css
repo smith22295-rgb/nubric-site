@@ -6,3 +6,5 @@
 .brief-form #brief-text{margin-top:.5rem}
 .brief-form .brief-backup + .fine{margin-top:6px}
 @media(max-width:380px){.brief-form .brief-backup{gap:0 10px;font-size:14px}}
+.brief-form button:disabled{cursor:default;opacity:.8}
+.brief-form [hidden]{display:none!important}
