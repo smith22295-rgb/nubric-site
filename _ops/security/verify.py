@@ -93,18 +93,18 @@ for relative in files:
                 require(expected in directives.get('script-src',[]),relative+': structured-data hash is stale.')
                 try:json.loads(script['body'])
                 except ValueError:errors.append(relative+': invalid structured data.')
-    for form in p.forms:
-        if not form.get('action'):continue # Local demos cannot submit under form-action none.
-        forms+=1
-        require(form.get('action')=='https://formsubmit.co/info@nubric.dev' and form.get('method','').upper()=='POST',relative+': inquiry must use the approved encrypted POST endpoint.')
-        require(directives.get('form-action')==['https://formsubmit.co'],relative+': inquiry destination is not restricted.')
-        require(any(f.get('name')=='_honey' for f in p.fields),relative+': spam honeypot missing.')
-        require(not any(f.get('name')=='_captcha' and f.get('value')=='false' for f in p.fields),relative+': provider spam challenge was disabled.')
-        require(all(f.get('value','').startswith('https://nubric.dev/') for f in p.fields if f.get('name') in ['_url','_next','source_page']),relative+': unsafe form return/source address.')
-    if not any(form.get('action') for form in p.forms):require(directives.get('form-action')==["'none'"],relative+': pages without inquiries must not submit forms.')
+    require(directives.get('form-action')==["'none'"],relative+': native form submissions must be disabled.')
+    require(not any(form.get('action') for form in p.forms), relative+': unexpected form destination.')
+    if relative in {'contact.html','start-a-project.html'}:
+        inquiries=[form for form in p.forms if form.get('id')=='project-brief']
+        require(len(inquiries)==1 and inquiries[0].get('data-delivery')=='draft',relative+': missing local inquiry draft.')
+        require('mailto:info@nubric.dev' in p.resources,relative+': missing direct email option.')
+        require(not any('formaction' in field for field in p.fields),relative+': unexpected alternate form destination.')
+        require(any(src.startswith('/assets/pixel/inquiry.js?') for src in p.resources),relative+': missing inquiry script.')
+        forms+=len(inquiries)
 
 require(pages>=32,'Expected studio, portfolio and retained app-support pages were not all checked.')
 require(forms==2,'Expected two inquiry forms.')
 if errors:
     print(json.dumps({'passed':False,'errors':errors},indent=2));sys.exit(1)
-print(json.dumps({'passed':True,'publicFilesChecked':len(files),'protectedHtmlPages':pages,'encryptedInquiryForms':forms,'secretPatternMatches':0,'unsafeInlineScripts':0},indent=2))
+print(json.dumps({'passed':True,'publicFilesChecked':len(files),'protectedHtmlPages':pages,'localInquiryDrafts':forms,'secretPatternMatches':0,'unsafeInlineScripts':0},indent=2))

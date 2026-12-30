@@ -1,36 +1,111 @@
 (() => {
-  "use strict";
-  const service = document.querySelector("#brief-service");
-  const notes = document.querySelector("#brief-notes");
-  const email = document.querySelector(".contact-block .email");
-  const projects = new Map([
-    ["yonder","Yonder Maps"], ["harmony","Harmony Home Services"],
-    ["performance","Performance Pool Care"], ["forge","File2Forge"],
-    ["engraving","A to Z Engraving"],
-    ["foodplot","Food Plot Calculator"]
-  ]);
+  'use strict';
+
+  const form = document.getElementById('project-brief');
+  if (!form) return;
+  const field = id => document.getElementById('brief-' + id);
+  const service = field('service');
+  const notes = field('notes');
+  const summary = form.querySelector('[data-service-summary]');
+  const email = document.querySelector('.contact-block .email');
+  const status = field('status');
+  const backup = field('backup');
+  const text = field('text');
+  const copy = field('copy');
+  const primary = document.getElementById('send-brief');
   const query = new URLSearchParams(location.search);
-  const project = projects.get(query.get("example"));
-  if (project && !notes.value.trim()) {
-    notes.value = "I liked " + project + " in your portfolio. Can we discuss something similar for my business?\n\nMy idea:\n";
+  const preset = query.get('service');
+  const demos = ['Before-and-after slider','Interactive lighting and depth','Animated content reveal',
+    'Content website with advertising','Product builder','Cover-flow gallery','Outdoor-living visualizer',
+    'Service estimate tool','AI assistant','Rental cleaning calculator','Home watch inquiry',
+    'Boat wrap designer','Fishing charter planner','Remodel visualizer','Tile order calculator',
+    'Landscape lighting designer','Restoration intake map'];
+  const projects = new Map([
+    ['yonder','Yonder Maps'], ['harmony','Harmony Home Services'],
+    ['performance','Performance Pool Care'], ['forge','File2Forge'],
+    ['engraving','A to Z Engraving'], ['foodplot','Food Plot Calculator']
+  ]);
+  const project = projects.get(query.get('example'));
+  const feature = query.get('feature');
+  const count = query.get('products');
+  const products = /^[1-9][0-9]{0,14}$/.test(count) &&
+    /^shop(?:10|25|50|100|custom)$/.test(preset) ? count + (count === '1' ? ' product' : ' products') : '';
+  if (Array.from(service.options).some(o => o.value === preset)) service.value = preset;
+  if (!notes.value.trim()) {
+    if (project) notes.value = 'I liked ' + project + ' in your portfolio. Can we discuss something similar for my business?\n\nMy idea:\n';
+    else if (demos.includes(feature)) notes.value = 'I liked the ' + feature + ' demo. Can we discuss a similar tool for my business?\n\nMy idea:\n';
+    else if (feature === 'SEO and local visibility') notes.value = 'I would like help with SEO and local search visibility.\n\nMy website and goals:\n';
+    else if (products) notes.value = 'I plan to launch with ' + products + '.';
   }
-  const feature = query.get("feature");
-  if (query.get("service") === "custom" && !notes.value.trim() &&
-      ["Rental cleaning calculator","Home watch inquiry","Boat wrap designer","Fishing charter planner","Remodel visualizer","Tile order calculator","Landscape lighting designer","Restoration intake map"].includes(feature)) {
-    notes.value = "I liked the " + feature.toLowerCase() + " demo. Can we discuss a similar tool for my business?\n\nMy idea:\n";
+
+  function describe() {
+    const label = service.options[service.selectedIndex].textContent;
+    const extra = service.value === preset ? products || (demos.includes(feature) ? feature : '') : '';
+    field('service-description').value = label;
+    summary.hidden = service.value === 'unsure';
+    summary.querySelector('strong').textContent = label;
+    const subject = [summary.hidden ? 'Free consultation' : label, project || extra].filter(Boolean).join(' — ');
+    email.href = 'mailto:info@nubric.dev?subject=' + encodeURIComponent(subject);
   }
-  function updateEmail() {
-    const label = service.value === "unsure" ? "Free consultation" : service.selectedOptions[0].textContent;
-    const count = query.get("products");
-    const isShop = /^shop(?:10|25|50|100|custom)$/.test(service.value);
-    let extra = project || "";
-    if (service.value === query.get("service")) {
-      if (isShop && /^[1-9][0-9]{0,14}$/.test(count)) extra = count + (count === "1" ? " product" : " products");
-      if (service.value === "custom" && ["Outdoor-living visualizer","Service estimate tool","Product builder","AI assistant","Rental cleaning calculator","Home watch inquiry","Boat wrap designer","Fishing charter planner","Remodel visualizer","Tile order calculator","Landscape lighting designer","Restoration intake map"].includes(query.get("feature"))) extra = query.get("feature");
+
+  function message() {
+    const lines = [['Name','name'], ['Email','email'], ['Service','service-description'],
+      ['Business','business'], ['Budget or timing','timing']];
+    return lines.filter(([,key]) => field(key).value.trim())
+      .map(([title,key]) => title + ': ' + field(key).value.trim())
+      .concat('', notes.value.trim()).join('\n');
+  }
+  function draft() {
+    const body = message();
+    const href = email.href + '&body=' + encodeURIComponent(body.replace(/\r?\n/g,'\r\n'));
+    backup.hidden = false;
+    if (href.length > 1800) {
+      text.value = body;
+      text.hidden = false;
+      status.textContent = 'Your message is long. Copy the full inquiry below and email it to info@nubric.dev.';
+      return;
     }
-    email.href = "mailto:info@nubric.dev?subject=" + encodeURIComponent([label,extra].filter(Boolean).join(" — "));
+    status.textContent = 'Choose Send in your email app to finish. If it didn’t open, copy your inquiry and email it to info@nubric.dev.';
+    window.location.href = href;
   }
-  updateEmail();
-  service.addEventListener("change",updateEmail);
-  window.addEventListener("pageshow",updateEmail);
+  copy.addEventListener('click', async () => {
+    const body = message();
+    try {
+      await navigator.clipboard.writeText(body);
+      status.textContent = 'Inquiry copied. Paste it into an email to info@nubric.dev and choose Send.';
+    } catch {
+      text.value = body;
+      text.hidden = false;
+      text.focus();
+      text.select();
+      status.textContent = 'Select and copy the text below, then email it to info@nubric.dev.';
+    }
+  });
+
+  function clearFeedback() {
+    text.hidden = true;
+    text.value = '';
+    status.textContent = '';
+  }
+  for (const input of [field('name'),notes]) {
+    input.addEventListener('input', () => input.setCustomValidity(''));
+  }
+  form.addEventListener('input',clearFeedback);
+  service.addEventListener('change',describe);
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    for (const input of [field('name'),notes]) {
+      if (!input.value.trim()) {
+        input.setCustomValidity(input === notes ? 'Tell us about your project.' : 'Enter your name.');
+        input.reportValidity();
+        return;
+      }
+    }
+    describe();
+    draft();
+  });
+  describe();
+  window.addEventListener('pageshow',describe);
+  primary.hidden = false;
+  backup.hidden = false;
 })();

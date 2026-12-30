@@ -10,8 +10,9 @@ an explicit referrer policy. Scripts run from this site; optional, consent-based
 Analytics can load the official Google tag. Inline executable scripts, event
 handlers, eval, base-URL replacement, frames, plug-ins and workers are disabled.
 Structured-data scripts have content hashes. Inline styles remain necessary for
-the visual effects and page layouts. Contact forms use encrypted POST requests
-to the approved FormSubmit endpoint, with its spam challenge and a honeypot.
+the visual effects and page layouts. The contact pages prepare an email draft on the visitor’s device.
+Browser POSTs are blocked and visitors choose when to send their email.
+Keep the copy option for long messages and visitors without a mail app.
 
 Run `python3 _ops/security/verify.py` before publishing. GitHub Actions runs the
 same checks on pushes and pull requests with read-only permissions and a pinned

@@ -1,0 +1,8 @@
+.brief-form button{cursor:pointer}
+.brief-form .brief-backup{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding-top:6px;font-size:15px}
+.brief-backup button,.brief-backup a{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:none;text-decoration:underline;text-underline-offset:.22em}
+.brief-backup :is(button,a):hover{color:#ffd194}
+.brief-form #brief-status:not(:empty){color:#ffe0b6;font-size:16px;line-height:1.5}
+.brief-form #brief-text{margin-top:.5rem}
+.brief-form .brief-backup + .fine{margin-top:6px}
+@media(max-width:380px){.brief-form .brief-backup{gap:0 10px;font-size:14px}}
